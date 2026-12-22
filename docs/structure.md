@@ -125,7 +125,7 @@ python3 scripts/new-game.py --template arcade --id my-game --title '나의 게�
 
 | 게임 | 엔진 | 공통 부분에서 가져다 쓰는 것 | 게임에만 있는 것 |
 |---|---|---|---|
-| `games/derby_unity` 사계 마장 | Unity WebGL | 경마 규칙, 방 서버, 끌기·이름표 정리, UI 틀, 캡처 | 3D 말·기수, 카메라 연출, 패러디 의상 |
+| [`games/derby_unity`](../games/derby_unity/README.md) 사계 마장 | Unity WebGL | 경마 규칙, 방 서버, 끌기·이름표 정리, UI 틀, 캡처 | 3D 말·기수, 카메라 연출, 패러디 의상 |
 | `games/six_servants` 여섯 하인 | Godot | 실행 계약, 방 서비스, 캐릭터 설정 | 인물 능력, 그림, 이야기, 음악 |
 | `games/chess_coach` 한수씩 체스 | Godot Web | 키트·세션, 테마, 글꼴 | 체스 규칙, 학습 과제, 기물 그림 |
 

@@ -19,7 +19,7 @@
 
 | 게임 | 엔진 | 내용 |
 |---|---|---|
-| [사계 마장](games/derby_unity/docs/dev-log.md) | Unity 6 WebGL | 3D 경마 관전·예측, 친구 방. [casualaigame.online/derby](https://casualaigame.online/derby/) |
+| [사계 마장](games/derby_unity/README.md) | Unity 6 WebGL | 3D 경마 관전·예측, 친구 방. [casualaigame.online/derby](https://casualaigame.online/derby/) |
 | [여섯 하인](games/six_servants/README.md) | Godot | 인물 능력·아이템 2D 달리기, 2인 온라인 |
 | [한수씩 체스](games/chess_coach/README.md) | Godot Web | 초보자용 체스 연습 |
 
