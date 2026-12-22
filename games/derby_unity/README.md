@@ -49,6 +49,23 @@ cd experiments/unity_core && dotnet run --project server/HorseRaceRooms
 - 일괄 빌드는 `ProjectSettings/DynamicsManager.asset`을 바꿉니다. 커밋 전에 되돌립니다.
 - 경주 규칙(`HorseRace*.cs`)을 바꾸면 친구 방 서버도 같은 코어로 다시 배포해야 착순이 맞습니다.
 
+## 외형 바꿔 보기 (빌드 없이)
+
+말 모델, 의상, 색, 물리 자세를 바꿀 때는 10분짜리 빌드 전에 에디터 렌더로 먼저 봅니다. Unity 일괄 실행이라 한 번에 1~2분입니다.
+
+```sh
+U="<Unity 경로>/Unity.exe"; P=games/derby_unity
+"$U" -batchmode -quit -projectPath $P -executeMethod DerbyStudio.Render -studio-out out/studio            # 말·기수를 정해진 각도로
+"$U" -batchmode -quit -projectPath $P -executeMethod DerbyStudio.RenderCostumes -studio-out out/costumes  # 8마리 의상 옆·앞
+"$U" -batchmode -quit -projectPath $P -executeMethod DerbyPhysicsStudio.Render -studio-out out/physics    # 물리 말 자세(옆)
+"$U" -batchmode -quit -projectPath $P -executeMethod DerbyModelProbe.Weights -logFile -                   # 뼈별 가중치 출력([Probe])
+```
+
+- 렌더가 괜찮으면 빌드하고 휴대폰 흉내 캡처로 실제 장면을 봅니다.
+- 물리를 바꿨다면 정지 화면만 보지 말고 `?derby-physics` 실험 화면과 `[DerbyPhys] reset` 로그 횟수도 봅니다.
+- 말 외형이 지금 모습이 되기까지의 과정과 배운 점은 [게임 만들기 흐름](../../docs/game-process.md)의 "사계 마장 말 외형이 바뀐 과정"에 있습니다.
+- 일괄 실행 뒤에는 `ProjectSettings/DynamicsManager.asset`을 되돌립니다.
+
 ## 주소 옵션
 
 | 옵션 | 하는 일 |
