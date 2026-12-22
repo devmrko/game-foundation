@@ -102,6 +102,12 @@
 - 저장소 공개 대비: 클라우드 계정 이름·이미지 저장소 경로·리소스 ID는 문서에서 환경 변수(`OCI_TENANCY`, `OCIR_REPO`, `OKE_PIPELINE_ENV`)로 바꾸고, 배포 이력 `deploy/oke/release.json`은 로컬에만 둔다(.gitignore).
 - 과거 이력도 git-filter-repo로 정리해 모든 브랜치·태그를 강제 푸시했고, 로컬 reflog·gc까지 비웠다. 정리 전후 최신 트리 해시가 같은 것으로 내용 변화 없음을 확인했다.
 
+### 공개 저장소로 이전 (2026-12-23)
+- 이력 정리 후에도 깃허브 캐시에 옛 커밋이 남을 수 있어, 기존 저장소는 비공개 `devmrko/game-foundation-archive`로 이름을 바꾸고 같은 이름 `devmrko/game-foundation`을 공개로 새로 만들어 현재 파일만 첫 커밋으로 올렸다. 작업 폴더는 `origin`=새 저장소, `archive`=옛 저장소, 브랜치 `main-public`.
+- 윈도우에서 `git archive`를 풀어 다시 커밋하니 줄바꿈(체스 SVG 12개)과 실행 권한(`mvnw`)이 바뀌었다. 옛 저장소에서 그 파일만 `git checkout archive/main -- <경로>`로 되돌려 차이 0을 확인했다.
+- 로컬 git 작성자 주소가 개인 메일이었다. 공개 저장소용으로 깃허브 noreply 주소를 이 폴더 설정에 고정했다.
+- 자동 검사 설정(`.github/workflows`)은 아직 못 올렸다. 이 PC의 깃허브 로그인에 `workflow` 권한이 없고, 권한을 받으려면 깃허브 2단계 인증이 필요한데 모바일 앱 로그아웃으로 막혔다. 계정 복구 후 `gh auth refresh -h github.com -s workflow` → 푸시.
+
 ### 기수 낙마
 - 말이 넘어지면 기수를 말에서 떼어 말 속도 + 위로 4.5 m/s로 던지고, 회전하며 포물선으로 날아가 튕긴 뒤 미끄러져 등을 대고 눕는다(`JockeyRig.Throw`). 물리 엔진이 아니라 간단한 계산이라 친구 방 착순에 영향이 없다. 화면 확인은 아직 못 했다(넘어짐 장면 카메라에서 기수가 잘 보이지 않음).
 
