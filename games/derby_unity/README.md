@@ -29,7 +29,7 @@
 | 화면 UI | `DerbyUi.cs`, `DerbyText.cs` | 패독, 경주 정보, 결과 화면, 한국어 문구 |
 | 자동 확인 | `DerbyCapture.cs`, `tools/` | 사람처럼 눌러 가며 장면 캡처, 친구 방 착순 비교 |
 
-공통 부분에서 가져다 쓰는 것: 경주 규칙, 방 서버, 끌어서 고르기(`DragStepper`), 이름표 겹침 정리(`LabelDeclutter`), UI 틀(`NativeUiSurface`), 캡처 연결(`CaptureProbe`). 저장소 전체 구성은 [구성과 재사용 안내](../../docs/structure.md)에 있습니다.
+공통 부분에서 가져다 쓰는 것([단계별 정리](../../docs/game-process.md#예-사계-마장은-어디까지-공통을-썼나)): 경주 규칙, 방 서버, 끌어서 고르기(`DragStepper`), 이름표 겹침 정리(`LabelDeclutter`), UI 틀(`NativeUiSurface`), 캡처 연결(`CaptureProbe`). 저장소 전체 구성은 [구성과 재사용 안내](../../docs/structure.md)에 있습니다.
 
 ## 빌드와 실행
 

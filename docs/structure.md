@@ -9,6 +9,8 @@
 | Godot | `addons/game_foundation` | `games/six_servants`(2D 경주), `games/chess_coach`(웹 체스) |
 | Unity·C# | `experiments/unity_core` | `games/derby_unity`(3D 경마, [casualaigame.online/derby](https://casualaigame.online/derby/)) |
 
+게임 만들기 단계별로 이 공통 부분이 어디에 쓰이고 무엇이 더 필요한지는 [게임 만들기 흐름](game-process.md)에 있습니다.
+
 ## 한눈에 보기
 
 ```

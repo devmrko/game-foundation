@@ -2,7 +2,7 @@
 
 여러 게임을 만들 때 반복되는 부분을 공통으로 모아 둔 저장소입니다. 게임 규칙을 화면과 분리해 같은 규칙을 화면·서버·검사에서 함께 쓰고, 방 서버·화면 부품·확인 도구를 게임마다 다시 만들지 않게 합니다.
 
-**폴더별 구성과 다른 게임에서 가져다 쓰는 법은 [구성과 재사용 안내](docs/structure.md)에 정리했습니다.**
+**폴더별 구성과 다른 게임에서 가져다 쓰는 법은 [구성과 재사용 안내](docs/structure.md), 게임 만들기 전체 흐름에서 공통이 맡는 부분과 더 필요한 것은 [게임 만들기 흐름](docs/game-process.md)에 정리했습니다.**
 
 ## 들어 있는 것
 
@@ -105,6 +105,7 @@ python3 scripts/package-addon.py  # 공통 SDK 패키지 생성
 ## 더 읽을 문서
 
 - [구성과 재사용 안내](docs/structure.md): 처음 보는 분용 지도
+- [게임 만들기 흐름](docs/game-process.md): 단계별로 공통이 해 주는 것, 게임이 직접 할 것, 공통에 더 필요한 것
 - [개발 절차](addons/game_foundation/DEVELOPMENT.md): 재사용 구성과 변경·검증 순서
 - [콘텐츠 바꾸기와 장르 확장](docs/how-to.md), [그래픽 자산 연결](docs/graphics.md)
 - [제작 틀 안내](addons/game_foundation/creation/README.md), [제작 원칙](addons/game_foundation/CREATION_GUIDE.md), [음악 제작 안내](addons/game_foundation/MUSIC_GUIDE.md)
