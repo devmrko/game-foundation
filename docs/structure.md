@@ -32,6 +32,7 @@ experiments/unity_core/        Unity·C# 공통
   tests/                       엔진 없이 도는 공통 검사(dotnet run)
   tools/                       웹 화면 자동 캡처, 경주 접전 측정
 games/                         공통 부분을 쓰는 실제 게임
+tools/character/               캐릭터 정의와 로컬 이미지 생성(엔진 무관)
 studio/                        웹 제작 도구(Java + React)
 scripts/  deploy/  docs/       생성·검사 스크립트, 배포 설정, 설계·검증 문서
 ```

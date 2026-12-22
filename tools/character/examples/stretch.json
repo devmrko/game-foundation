@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "stretch",
+  "name": "늘어나는 하인",
+  "kind": "person",
+  "summary_ko": "키 크고 마른 금발 남자. 곱슬기 있는 헝클어진 금발, 길고 뾰족한 코, 활짝 웃는 얼굴. 금색 자수가 있는 청록 재킷(소매 접음), 아이보리 셔츠, 적갈색 바지, 크림색 양말, 끈 달린 갈색 부츠. 몸을 가로지르는 갈색 가죽 가방.",
+  "look": {
+    "body": "very tall and thin adult man with long skinny legs and arms, long pointed nose, big cheerful grin",
+    "outfit": "fitted teal jacket with small gold embroidery and rolled-up cuffs, open-collar ivory shirt, rust-orange trousers, cream socks, brown lace-up leather boots",
+    "hair": "messy wavy golden-blond hair",
+    "accessories": [
+      "brown leather satchel on a strap across the body"
+    ]
+  },
+  "palette": [
+    "#298e91",
+    "#f1ead8",
+    "#a4492f"
+  ],
+  "style": "hand-drawn storybook cartoon caricature, confident ink outlines, exaggerated proportions, warm painted shading",
+  "view": "side",
+  "confirmed": true,
+  "source": "games/six_servants/art/servants-v1.png 왼쪽 캐릭터(사용자 승인 컨셉)의 외형을 옮겨 적음"
+}
