@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐주얼 AI 게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14301f;--card:#1d4029;--ink:#f4f1e6;--muted:#b9c7b8;--gold:#f2b84b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:40px 16px 56px}
+h1{font:400 clamp(32px,6vw,48px)/1.05 "Black Han Sans",sans-serif;margin:0 0 8px;color:var(--gold)}
+header p{margin:0 0 28px;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+a.game{display:block;background:var(--card);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;border:2px solid transparent;transition:border-color .15s,transform .15s}
+a.game:hover,a.game:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+a.game img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;background:#0d2015}
+.body{padding:16px 18px 20px}
+h2{font:400 26px/1.1 "Black Han Sans",sans-serif;margin:0 0 6px}
+.body p{margin:0 0 14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:#2b5a3a}
+.play{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:10px}
+footer{margin-top:36px;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){a.game{transition:none}a.game:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>캐주얼 AI 게임</h1>
+<p>할 게임을 고르세요. 설치 없이 브라우저에서 실행됩니다.</p>
+</header>
+<section class="games">
+<a class="game" href="/servants/">
+<img src="/home-assets/servants.jpg" alt="여섯 하인 타이틀 화면" width="840" height="360">
+<div class="body">
+<h2>여섯 하인</h2>
+<p>사계절 코스를 달리는 경주. 하인마다 능력이 다릅니다.</p>
+<div class="tags"><span>혼자 연습</span><span>친구와 2인 경기</span></div>
+<span class="play">시작하기</span>
+</div>
+</a>
+<a class="game" href="/derby/">
+<img src="/home-assets/derby.jpg" alt="사계 마장 3D 경주 장면" width="840" height="360">
+<div class="body">
+<h2>사계 마장</h2>
+<p>말을 고르고 포인트를 걸면 경주는 자동으로 진행됩니다. 한 경주 약 1분.</p>
+<div class="tags"><span>3D 자동 경마</span><span>혼자 하기</span></div>
+<span class="play">시작하기</span>
+</div>
+</a>
+</section>
+<footer>처음 실행할 때 게임 파일을 내려받느라 시간이 조금 걸립니다.</footer>
+</main>
+</body>
+</html>

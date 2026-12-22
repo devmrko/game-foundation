@@ -1,0 +1,10 @@
+{
+  "name": "game-foundation",
+  "version": "0.8.0-alpha.1",
+  "installation": "hash-pinned ZIP; resolved archive SHA-256 is recorded in the generated foundation.lock.json",
+  "release": {
+    "tag": "v0.8.0-alpha.1",
+    "url": "https://github.com/devmrko/game-foundation/releases/download/v0.8.0-alpha.1/game-foundation-0.8.0-alpha.1.zip",
+    "sha256": "2fd343e3cdbea86b33ac03f389dfdd2e2d0d9d6d0d8a7e19798b63b378187878"
+  }
+}

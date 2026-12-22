@@ -1,0 +1,26 @@
+{
+  "created_on": "2026-11-25",
+  "provenance": "Generated with imagegen, companion to the approved hero style; guide itself not separately user-approved",
+  "style_reference": "../hero/idle-source.png",
+  "grid": {
+    "idle": [
+      4,
+      1
+    ],
+    "walk": [
+      4,
+      4
+    ]
+  },
+  "direction_order": [
+    "down",
+    "left",
+    "up",
+    "right"
+  ],
+  "generator": "scripts/build-hero-art.gd",
+  "files": {
+    "idle-source.png": "841431c4ff3913ff07a25cb6e2b28fea07499a9777aea43d293a4d1db1b59789",
+    "walk-source.png": "71dc748e5eb684a0c6bbf8584fca5cf5bff69c380d26dc839b78fab4d6273e21"
+  }
+}

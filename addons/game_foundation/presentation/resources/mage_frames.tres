@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_hit_anim_f0.png" id="1_jjg8n"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_idle_anim_f0.png" id="2_udxkb"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_idle_anim_f1.png" id="3_lo3wt"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_idle_anim_f2.png" id="4_ul0y7"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_idle_anim_f3.png" id="5_31mf6"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_run_anim_f0.png" id="6_f1b1x"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_run_anim_f1.png" id="7_oj34a"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_run_anim_f2.png" id="8_3syay"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wizzard_m_run_anim_f3.png" id="9_0733f"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jjg8n")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_udxkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lo3wt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ul0y7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_31mf6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_f1b1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_oj34a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3syay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_0733f")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]

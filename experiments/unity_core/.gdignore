@@ -1,0 +1,1 @@
+# Keep Godot from importing C# experiment files and generating .uid metadata.

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, viewport-fit=cover">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #102018;
+      color: #f6f0de;
+      font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      touch-action: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #stage {
+      position: fixed;
+      inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #234634 0%, #102018 75%);
+    }
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+      touch-action: none;
+      background: #162c21;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(14, 28, 21, 0.94);
+      z-index: 20;
+      transition: opacity 0.25s ease;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #faeec8;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #c7d9ce;
+    }
+    .progress-track {
+      width: min(360px, 78vw);
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(246, 224, 150, 0.35);
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #4cb87a, #eab948);
+      transition: width 0.12s linear;
+    }
+    #error-box {
+      display: none;
+      max-width: 420px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #481d25;
+      border: 1px solid #d96b7c;
+      color: #ffecef;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="unity-canvas" tabindex="0"></canvas>
+  </div>
+
+  <div id="loading-overlay">
+    <div class="title">{{{ PRODUCT_NAME }}}</div>
+    <div class="subtitle" id="loading-status">게임을 불러오는 중… 0%</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div id="error-box"></div>
+  </div>
+
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById("unity-canvas");
+      const overlay = document.getElementById("loading-overlay");
+      const statusText = document.getElementById("loading-status");
+      const progressFill = document.getElementById("progress-fill");
+      const errorBox = document.getElementById("error-box");
+
+      window.addEventListener("keydown", function (e) {
+        if (document.activeElement === canvas && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("pointerdown", function () {
+        canvas.focus();
+      });
+
+      const config = {
+        arguments: [],
+#if PROGRESSIVE_ASSET_LOADING
+        primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+        secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+#endif
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        matchWebGLToCanvasSize: true
+      };
+
+      createUnityInstance(canvas, config, function (progress) {
+        const pct = Math.min(100, Math.round(progress * 100));
+        progressFill.style.width = pct + "%";
+        statusText.textContent = "게임을 불러오는 중… " + pct + "%";
+      }).then(function () {
+        overlay.classList.add("hidden");
+        overlay.setAttribute("aria-hidden", "true");
+        canvas.focus();
+      }).catch(function (err) {
+        statusText.textContent = "게임을 불러오지 못했습니다.";
+        errorBox.style.display = "block";
+        errorBox.textContent = String(err || "WebGL 초기화 오류");
+      });
+    })();
+  </script>
+</body>
+</html>

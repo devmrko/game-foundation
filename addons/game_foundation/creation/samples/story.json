@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "forest-letter",
+  "title": "RPG · 숲의 편지",
+  "module": "rpg",
+  "presentation": {"theme": "meadow"},
+  "rules": {
+    "quest_xp": 120,
+    "level_xp": 100
+  },
+  "start_scene": "field",
+  "player_character": "player",
+  "initial_flags": {
+    "has_letter": false,
+    "complete": false
+  },
+  "flag_labels": {
+    "has_letter": "편지 수령",
+    "complete": "편지 전달"
+  },
+  "characters": {
+    "player": {
+      "name": "여행자",
+      "color": "#75d8c0",
+      "speed": 180
+    },
+    "guide": {
+      "name": "숲지기",
+      "color": "#f6ce7e",
+      "speed": 80
+    },
+    "archivist": {
+      "name": "기록관",
+      "color": "#a8bfff",
+      "speed": 80
+    }
+  },
+  "scenes": {
+    "field": {
+      "name": "RPG · 숲의 편지",
+      "color": "#193731",
+      "spawn": [
+        160,
+        250
+      ],
+      "objective": "안내자와 대화해 편지를 받고 오른쪽 출구를 통해 전망대로 전달하세요.",
+      "objects": [
+        {
+          "id": "guide",
+          "behavior": "interact",
+          "character": "guide",
+          "dialogue": "intro",
+          "position": [
+            270,
+            250
+          ]
+        },
+        {
+          "id": "exit",
+          "behavior": "portal",
+          "target": "lookout",
+          "label": "전망대",
+          "position": [
+            855,
+            250
+          ],
+          "when": {
+            "has_letter": true
+          },
+          "locked_text": "숲지기에게 편지를 먼저 받아 주세요."
+        }
+      ],
+      "obstacles": [
+        [
+          420,
+          90,
+          100,
+          140
+        ],
+        [
+          420,
+          330,
+          100,
+          90
+        ]
+      ]
+    },
+    "lookout": {
+      "name": "전망대",
+      "color": "#25304a",
+      "spawn": [
+        150,
+        250
+      ],
+      "objective": "기록관에게 편지를 전달하면 경험치를 얻습니다.",
+      "objects": [
+        {
+          "id": "archivist",
+          "behavior": "interact",
+          "character": "archivist",
+          "dialogue": "delivery",
+          "position": [
+            380,
+            250
+          ]
+        },
+        {
+          "id": "return",
+          "behavior": "portal",
+          "target": "field",
+          "label": "숲으로",
+          "position": [
+            100,
+            400
+          ]
+        }
+      ],
+      "obstacles": [
+        [
+          650,
+          80,
+          120,
+          110
+        ]
+      ]
+    }
+  },
+  "dialogues": {
+    "intro": {
+      "speaker": "guide",
+      "text": "전망대의 기록관에게 이 편지를 전달해 주실 수 있나요?",
+      "choices": [
+        {
+          "text": "편지를 받을게요",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag": "has_letter",
+              "value": true
+            },
+            {
+              "type": "goto_dialogue",
+              "target": "accepted"
+            }
+          ],
+          "when": {
+            "has_letter": false
+          }
+        },
+        {
+          "text": "편지를 가지고 있어요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {
+            "has_letter": true
+          }
+        },
+        {
+          "text": "잠시 둘러볼게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    },
+    "accepted": {
+      "speaker": "guide",
+      "text": "고맙습니다. 오른쪽의 파란 출구에서 E를 누르면 전망대로 이동할 수 있어요.",
+      "choices": [
+        {
+          "text": "출발할게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    },
+    "delivery": {
+      "speaker": "archivist",
+      "text": "숲에서 오셨군요. 제게 전할 소식이 있나요?",
+      "choices": [
+        {
+          "text": "편지를 전달합니다",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag": "complete",
+              "value": true
+            },
+            {
+              "type": "goto_dialogue",
+              "target": "complete"
+            }
+          ],
+          "when": {
+            "has_letter": true,
+            "complete": false
+          }
+        },
+        {
+          "text": "이미 전달했어요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {
+            "complete": true
+          }
+        },
+        {
+          "text": "대화를 마칠게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    },
+    "complete": {
+      "speaker": "archivist",
+      "text": "편지를 잘 받았습니다. 퀘스트를 완료했습니다. 대화를 마치면 레벨과 경험치를 확인해 보세요.",
+      "choices": [
+        {
+          "text": "완료",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    }
+  }
+}

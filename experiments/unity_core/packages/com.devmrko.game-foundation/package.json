@@ -1,0 +1,20 @@
+{
+  "name": "com.devmrko.game-foundation",
+  "version": "0.1.0",
+  "displayName": "Game Foundation",
+  "description": "Engine-neutral C# game contract, item pickup interaction, and Unity adapter following spring-foundation layering.",
+  "unity": "6000.6",
+  "keywords": [
+    "game-foundation",
+    "core",
+    "kit",
+    "contract"
+  ],
+  "author": {
+    "name": "devmrko"
+  },
+  "dependencies": {
+    "com.unity.ugui": "2.6.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  }
+}

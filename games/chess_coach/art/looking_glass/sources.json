@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-11-27",
+  "files": [
+    {
+      "file": "running.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_queen2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Alice_queen2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "John Tenniel (1820\u20131914)",
+      "date": "1871",
+      "rights": "Public domain; PD-old-100 / Public Domain Mark recorded on source page",
+      "modifications": "None",
+      "sha256": "3f2580894ff126c88a15157f217e4b09fa2de7a1103c952e78f964e92c198314",
+      "bytes": 1113183
+    },
+    {
+      "file": "red-queen-alice.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tenniel_red_queen_with_alice.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Tenniel_red_queen_with_alice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "John Tenniel (1820\u20131914)",
+      "date": "1871",
+      "rights": "Public domain; PD-old-100 / Public Domain Mark recorded on source page",
+      "modifications": "None",
+      "sha256": "63a20bf83a5bf79b3fdd06b4c102719acd97bddda4996afd3ad95ef55d083914",
+      "bytes": 237451
+    }
+  ]
+}

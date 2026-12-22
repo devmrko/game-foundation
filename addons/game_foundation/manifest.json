@@ -1,0 +1,36 @@
+{
+  "name": "game-foundation",
+  "version": "0.8.0-alpha.1",
+  "engine": "Godot 4.7.2",
+  "content_schema": 1,
+  "save_schema": 1,
+  "stage": "authoring-alpha",
+  "modules": [
+    "arcade",
+    "action",
+    "simulation",
+    "rpg",
+    "sports"
+  ],
+  "art_themes": [
+    "meadow",
+    "dungeon"
+  ],
+  "art_format": "Godot TileSet and SpriteFrames resources with PNG textures",
+  "experiments": {
+    "3d": [
+      "sports"
+    ]
+  },
+  "kits": [
+    "gomoku",
+    "goal-practice-3d"
+  ],
+  "creation_templates": [
+    "character2d",
+    "character3d",
+    "world2d",
+    "world3d",
+    "story"
+  ]
+}

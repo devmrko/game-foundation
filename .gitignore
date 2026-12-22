@@ -1,0 +1,18 @@
+.godot/
+.tools/
+build/
+.DS_Store
+*.tmp
+__pycache__/
+studio/server/target/
+studio/server/build/
+studio/web/node_modules/
+studio/web/dist/
+.env
+
+games/chess_coach/node_modules/
+experiments/**/bin/
+experiments/**/obj/
+
+# Cloud account identifiers and deploy history stay on the deploying machine
+deploy/oke/release.json

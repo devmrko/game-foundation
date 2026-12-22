@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "com.devmrko.game-foundation": "file:../../../experiments/unity_core/packages/com.devmrko.game-foundation",
+    "com.unity.ugui": "2.6.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.cloud.gltfast": "6.22.0"
+  }
+}

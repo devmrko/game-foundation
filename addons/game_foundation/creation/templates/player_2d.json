@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "kind": "character",
+  "id": "player",
+  "dimension": "2d",
+  "name": "모험가",
+  "style": "fantasy-adventure",
+  "units": "pixels",
+  "profile": "res://addons/game_foundation/presentation/resources/human_explorer_look.tres",
+  "skin": "human_explorer",
+  "required_animations": {
+    "idle": "idle_down",
+    "move": "run_down"
+  },
+  "source": {
+    "origin": "res://addons/game_foundation/art/hero/README.md",
+    "license": "Project generated asset; see source"
+  }
+}

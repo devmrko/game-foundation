@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "training-arena",
+  "title": "액션 · 훈련장",
+  "module": "action",
+  "presentation": {"theme": "dungeon"},
+  "rules": {
+    "health": 8,
+    "damage": 1,
+    "attack_interval": 0.35,
+    "enemy_speed": 32
+  },
+  "start_scene": "field",
+  "player_character": "player",
+  "initial_flags": {
+    "complete": false
+  },
+  "flag_labels": {
+    "complete": "완료"
+  },
+  "characters": {
+    "player": {
+      "name": "플레이어",
+      "color": "#75d8c0",
+      "speed": 180
+    },
+    "guide": {
+      "name": "안내자",
+      "color": "#f6ce7e",
+      "speed": 80
+    }
+  },
+  "scenes": {
+    "field": {
+      "name": "액션 · 훈련장",
+      "color": "#302137",
+      "spawn": [
+        160,
+        250
+      ],
+      "objective": "표적 가까이에서 Space로 공격하세요. 체력이 다 떨어지기 전에 3개를 제압하세요.",
+      "objects": [
+        {
+          "id": "guide",
+          "behavior": "interact",
+          "character": "guide",
+          "dialogue": "intro",
+          "position": [
+            180,
+            100
+          ]
+        }
+      ],
+      "obstacles": []
+    }
+  },
+  "dialogues": {
+    "intro": {
+      "speaker": "guide",
+      "text": "붉은 표적이 다가옵니다. Space로 공격할 수 있고 공격에는 준비 시간이 있습니다. 가까이 닿으면 피해를 받습니다.",
+      "choices": [
+        {
+          "text": "시작할게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    }
+  }
+}

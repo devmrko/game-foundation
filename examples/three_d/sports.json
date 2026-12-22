@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dimension": "3d",
+  "id": "goal-practice-3d",
+  "title": "3D · 골 연습",
+  "player_name": "모험가",
+  "guide_name": "안내자",
+  "guide_text": "공 가까이에서 J를 누르세요. 발이 닿는 순간 공이 나갑니다. 오른쪽 골문에 3골을 넣어 보세요.",
+  "player_speed": 5.0,
+  "model": "rogue",
+  "duration": 90,
+  "target_score": 3,
+  "kick_strength": 9.0
+}

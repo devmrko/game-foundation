@@ -1,0 +1,14 @@
+# 사계 마장 친구 방 서버. apply-on-vm.sh 가 /etc/systemd/system/ 에 설치한다.
+[Unit]
+Description=horse-race friend rooms (derby)
+After=network.target
+
+[Service]
+ExecStart=/opt/horse-race-rooms/horse-race-rooms
+Environment=ROOMS_URL=http://127.0.0.1:5190
+DynamicUser=yes
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

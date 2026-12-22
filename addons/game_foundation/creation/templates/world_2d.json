@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "kind": "world",
+  "id": "field",
+  "dimension": "2d",
+  "style": "fantasy-adventure",
+  "units": "pixels",
+  "scene": "res://addons/game_foundation/creation/templates/world_2d.tscn",
+  "markers": [
+    "PlayerSpawn",
+    "GuideSpawn",
+    "Exit"
+  ],
+  "source": {
+    "origin": "Project native scene template; Godot resources",
+    "license": "Project source; bundled art keeps original notices"
+  }
+}

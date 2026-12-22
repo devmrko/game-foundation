@@ -1,0 +1,19 @@
+{
+  "created": "2026-11-27",
+  "tool": "built-in image_gen.imagegen",
+  "mode": "reference-guided generation",
+  "reference": "servants-v1.png (style only; existing project illustration)",
+  "usage": "Story/person portraits only; not race animation sheets",
+  "assets": [
+    {
+      "file": "gaze-portrait-v1.png",
+      "prompt": "Use case: illustration-story. Asset type: single full-body character cutout for the Korean fairy-tale game's story/person page. Reference image is STYLE ONLY: match its whimsical European folktale ink outlines, softly painted colors, adult human anatomy, warm paper-illustration shading, readable exaggerated silhouette. Make a NEW man, not any man from reference. One character, relaxed standing three-quarter front pose, head and boots fully visible with generous margins. No scenery, floor, shadows, text, labels, frames, duplicates, modern technology, or weapons. Genuine transparent background. Subject: The servant whose gaze shatters rocks. A sturdy adult man with short dark wavy hair, expressive nose and calm mouth, BOTH EYES completely covered by a broad tied ivory cloth blindfold; clear fabric knot and trailing ends beside the head. Rust-red waistcoat over a cream rolled-sleeve shirt, charcoal knee-length travel coat, simple brown trousers and boots. One hand rests near the edge of the blindfold without uncovering either eye. His blindfold is the dominant unmistakable identifying feature. Match the reference's illustration style; no glowing visible eyes, no eye symbol, no lasers.",
+      "sha256": "b4181c141b29fb9b7a100dd21ea1e7d1390bedfd2c83ae0a0dfc499932230fd7"
+    },
+    {
+      "file": "far-sight-portrait-v1.png",
+      "prompt": "Use case: illustration-story. Asset type: single full-body character cutout for the Korean fairy-tale game's story/person page. Reference image is STYLE ONLY: match its whimsical European folktale ink outlines, softly painted colors, adult human anatomy, warm paper-illustration shading, readable exaggerated silhouette. Make a NEW man, not any man from reference. One character, relaxed standing three-quarter front pose, head and boots fully visible with generous margins. No scenery, floor, shadows, text, labels, frames, duplicates, modern technology, or weapons. Genuine transparent background. Subject: The servant who sees very far. A wiry inquisitive adult man with sandy-gray swept hair, long expressive nose and a small friendly smile. Wears compact whimsical binocular TELESCOPE GOGGLES strapped to his face: two short telescoping brass tubes with glass lenses and brown leather head strap, clearly worn over the eyes, not held in his hands. Keep nose, cheeks, mouth and human face readable. Olive-green traveler coat with cream shirt, muted plum breeches, brown boots, a small cross-body satchel. His face-mounted brass telescope goggles are the dominant unmistakable silhouette, handcrafted folktale optics rather than robotic sci-fi equipment.",
+      "sha256": "925b1733fb19dad21e53f7e864c441c7cf36679fb467ebad5960d71bf89c7c59"
+    }
+  ]
+}

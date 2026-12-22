@@ -1,0 +1,40 @@
+{
+  "apiVersion": "apps/v1", "kind": "Deployment",
+  "metadata": {"name": "casualaigame", "namespace": "personal-services"},
+  "spec": {
+    "replicas": 1,
+    "strategy": {"type": "Recreate"},
+    "selector": {"matchLabels": {"app": "casualaigame"}},
+    "template": {
+      "metadata": {"labels": {"app": "casualaigame"}},
+      "spec": {
+        "automountServiceAccountToken": false, "enableServiceLinks": false,
+        "nodeSelector": {"kubernetes.io/arch": "arm64"},
+        "securityContext": {"runAsNonRoot": true, "runAsUser": 10001, "runAsGroup": 10001, "fsGroup": 10001, "seccompProfile": {"type": "RuntimeDefault"}},
+        "imagePullSecrets": [{"name": "ocir-pull-yny"}],
+        "containers": [
+          {
+            "name": "web", "image": "IMAGE_DIGEST",
+            "ports": [{"name": "http", "containerPort": 8080}],
+            "resources": {"requests": {"cpu": "20m", "memory": "32Mi"}, "limits": {"cpu": "200m", "memory": "128Mi"}},
+            "securityContext": {"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true, "capabilities": {"drop": ["ALL"]}},
+            "volumeMounts": [{"name": "web-tmp", "mountPath": "/tmp"}],
+            "readinessProbe": {"httpGet": {"path": "/readyz", "port": "http"}, "periodSeconds": 5},
+            "livenessProbe": {"httpGet": {"path": "/readyz", "port": "http"}, "periodSeconds": 15}
+          },
+          {
+            "name": "race", "image": "IMAGE_DIGEST",
+            "command": ["godot", "--headless", "--max-fps", "60", "--path", "/opt/game", "--script", "res://scripts/serve-race-rooms.gd"],
+            "resources": {"requests": {"cpu": "150m", "memory": "256Mi"}, "limits": {"cpu": "800m", "memory": "512Mi"}},
+            "securityContext": {"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true, "capabilities": {"drop": ["ALL"]}},
+            "volumeMounts": [{"name": "race-tmp", "mountPath": "/tmp"}],
+            "startupProbe": {"exec": {"command": ["/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8891"]}, "periodSeconds": 5, "failureThreshold": 24},
+            "readinessProbe": {"exec": {"command": ["/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8891"]}, "periodSeconds": 5},
+            "livenessProbe": {"exec": {"command": ["/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8891"]}, "periodSeconds": 15}
+          }
+        ],
+        "volumes": [{"name": "web-tmp", "emptyDir": {"sizeLimit": "32Mi"}}, {"name": "race-tmp", "emptyDir": {"sizeLimit": "64Mi"}}]
+      }
+    }
+  }
+}

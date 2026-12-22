@@ -1,0 +1,396 @@
+{
+  "length": 14400,
+  "duration": 180,
+  "characters": {
+    "stretch": {
+      "name": "늘어나는 하인",
+      "color": "#298e91",
+      "description": "긴 보폭 · 느린 선회 · 축소에 취약\nA/J: 몸 늘이기 — 가속과 함정 넘기",
+      "schema_version": 1,
+      "id": "stretch",
+      "stats": {
+        "speed": 195,
+        "accel": 270,
+        "steer": 70,
+        "resistance": 0.0,
+        "hit_radius": 16
+      },
+      "traits": {
+        "effect_durations": {
+          "boost": 1.05,
+          "shrink": 1.1
+        }
+      },
+      "ability": {
+        "id": "stretch",
+        "cooldown": 6,
+        "duration": 1.4
+      },
+      "environment": {
+        "winter": {
+          "modifiers": {
+            "speed": 0.9
+          }
+        },
+        "autumn": {
+          "modifiers": {
+            "speed": 0.94
+          }
+        }
+      },
+      "states": {
+        "active": {
+          "modifiers": {
+            "speed": 1.5
+          },
+          "appearance": {
+            "legs": 2.0,
+            "arms": 1.55
+          }
+        }
+      },
+      "presentation": {
+        "texture": "res://games/six_servants/art/stretch-run-v1.png",
+        "frames": 4,
+        "height": 140,
+        "body_split": 0.49,
+        "type": "sprite2d",
+        "directions": {
+          "up": "res://games/six_servants/art/stretch-run-up-v1.png"
+        }
+      }
+    },
+    "stout": {
+      "name": "저장하는 하인",
+      "color": "#dfa52a",
+      "description": "트랙의 물을 마시면 배 팽창 · 저장 중 높은 저항\nA/J: 마신 물 분사 — 가속과 뒤쪽 물웅덩이",
+      "schema_version": 1,
+      "id": "stout",
+      "stats": {
+        "speed": 190,
+        "accel": 235,
+        "steer": 105,
+        "resistance": 0.3,
+        "hit_radius": 22
+      },
+      "traits": {
+        "effect_durations": {
+          "shrink": 0.75,
+          "boost": 0.9
+        },
+        "intake": {
+          "resource": "water"
+        }
+      },
+      "ability": {
+        "id": "stout",
+        "cooldown": 6,
+        "duration": 1.4,
+        "requires_resource": "water"
+      },
+      "environment": {
+        "winter": {
+          "modifiers": {
+            "speed": 0.9
+          }
+        }
+      },
+      "states": {
+        "loaded": {
+          "modifiers": {
+            "speed": 0.95,
+            "resistance": 1.5,
+            "hit_radius": 1.15
+          },
+          "appearance": {
+            "belly": 1.7,
+            "scale": 1.2
+          }
+        },
+        "active": {
+          "modifiers": {
+            "speed": 1.55,
+            "accel": 2.8
+          },
+          "appearance": {
+            "scale": 1.08
+          }
+        }
+      },
+      "presentation": {
+        "texture": "res://games/six_servants/art/stout-run-v1.png",
+        "frames": 4,
+        "height": 140,
+        "body_split": 0.49,
+        "type": "sprite2d",
+        "directions": {
+          "up": "res://games/six_servants/art/stout-run-up-v1.png"
+        }
+      }
+    },
+    "listener": {
+      "name": "귀 밝은 하인",
+      "color": "#936ab5",
+      "description": "상자 속 소리로 강화(+)/방해(−) 구별 · 디버프 면역 / 질주 짧음\nA/J: 가까운 적 함정을 내 것으로 재설정",
+      "schema_version": 1,
+      "id": "listener",
+      "stats": {
+        "speed": 190,
+        "accel": 240,
+        "steer": 125,
+        "resistance": 0.0,
+        "hit_radius": 16
+      },
+      "traits": {
+        "sense": {
+          "range": 440,
+          "inventory": true,
+          "traps": true,
+          "pickups": true,
+          "reset_range": 145
+        },
+        "debuff_immune": true,
+        "effect_durations": {
+          "boost": 0.75
+        }
+      },
+      "ability": {
+        "id": "listener",
+        "cooldown": 5,
+        "duration": 0
+      },
+      "environment": {},
+      "states": {},
+      "presentation": {
+        "texture": "res://games/six_servants/art/listener-run-v1.png",
+        "frames": 4,
+        "height": 140,
+        "body_split": 0.49,
+        "type": "sprite2d",
+        "directions": {
+          "up": "res://games/six_servants/art/listener-run-up-v2.png"
+        }
+      }
+    },
+    "frost": {
+      "name": "온도 반전 하인",
+      "color": "#628cba",
+      "description": "여름 둔화 / 겨울 가속 · 물웅덩이 회복 빠름\nA/J: 계절 반응을 강화하고 둔화 해제",
+      "schema_version": 1,
+      "id": "frost",
+      "stats": {
+        "speed": 200,
+        "accel": 280,
+        "steer": 115,
+        "resistance": 0.1,
+        "hit_radius": 16
+      },
+      "traits": {
+        "effect_durations": {
+          "water": 0.8
+        }
+      },
+      "ability": {
+        "id": "frost",
+        "cooldown": 8,
+        "duration": 2
+      },
+      "environment": {
+        "summer": {
+          "modifiers": {
+            "speed": 0.9
+          }
+        },
+        "winter": {
+          "modifiers": {
+            "speed": 1.15
+          }
+        },
+        "autumn": {
+          "modifiers": {
+            "speed": 0.97
+          }
+        }
+      },
+      "states": {
+        "active": {
+          "modifiers": {
+            "speed": 1.18
+          },
+          "appearance": {}
+        }
+      },
+      "presentation": {
+        "texture": "res://games/six_servants/art/frost-run-v1.png",
+        "frames": 4,
+        "height": 140,
+        "body_split": 0.49,
+        "type": "sprite2d",
+        "directions": {
+          "up": "res://games/six_servants/art/frost-run-up-v1.png"
+        }
+      }
+    }
+  },
+  "seasons": [
+    {
+      "id": "spring",
+      "name": "봄 · 정원",
+      "color": "#a2bc71",
+      "from": 0,
+      "to": 2800,
+      "scenery_position": 0,
+      "scenery_region": [
+        0,
+        0.7,
+        1,
+        0.3
+      ]
+    },
+    {
+      "id": "summer",
+      "name": "여름 · 불의 회랑",
+      "color": "#d8ad68",
+      "from": 2800,
+      "to": 5600,
+      "scenery_position": 0.29,
+      "scenery_region": [
+        0,
+        0.4,
+        1,
+        0.24
+      ]
+    },
+    {
+      "id": "autumn",
+      "name": "가을 · 바람길",
+      "color": "#b57d51",
+      "from": 5600,
+      "to": 8400,
+      "scenery_position": 0.56,
+      "scenery_region": [
+        0,
+        0.18,
+        1,
+        0.23
+      ]
+    },
+    {
+      "id": "winter",
+      "name": "겨울 · 얼음 정원",
+      "color": "#a9ced8",
+      "from": 8400,
+      "to": 11400,
+      "scenery_position": 0.9,
+      "scenery_region": [
+        0,
+        0,
+        1,
+        0.17
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "봄 · 결승",
+      "color": "#c7d8df",
+      "from": 11400,
+      "to": 14401,
+      "scenery_position": 0.99,
+      "climate": "spring",
+      "scenery_return_to_start": true,
+      "transition_distance": 900,
+      "scenery_region": [
+        0,
+        0.62,
+        1,
+        0.38
+      ]
+    }
+  ],
+  "items": {
+    "sleep": {
+      "name": "잠의 마법",
+      "seconds": 1.6,
+      "id": "sleep",
+      "modifiers": {
+        "speed": 0.18
+      },
+      "appearance": {},
+      "target": "trap",
+      "polarity": "debuff"
+    },
+    "shrink": {
+      "name": "축소 마법",
+      "seconds": 4.2,
+      "id": "shrink",
+      "modifiers": {
+        "speed": 0.45,
+        "hit_radius": 0.42
+      },
+      "appearance": {
+        "scale": 0.42
+      },
+      "target": "trap",
+      "polarity": "debuff"
+    },
+    "water": {
+      "name": "물웅덩이",
+      "seconds": 2.2,
+      "id": "water",
+      "modifiers": {
+        "speed": 0.38,
+        "steer": 0.55
+      },
+      "appearance": {},
+      "target": "trap",
+      "polarity": "debuff"
+    },
+    "boost": {
+      "id": "boost",
+      "name": "질주",
+      "target": "self",
+      "polarity": "buff",
+      "seconds": 2.6,
+      "modifiers": {
+        "speed": 1.9,
+        "accel": 2.4
+      },
+      "appearance": {
+        "scale": 1.15
+      }
+    },
+    "shield": {
+      "id": "shield",
+      "name": "보호막",
+      "target": "self",
+      "polarity": "buff",
+      "seconds": 8.0,
+      "modifiers": {}
+    }
+  },
+  "orientation": "vertical",
+  "box_items": [
+    "sleep",
+    "shrink",
+    "boost",
+    "shield"
+  ],
+  "box_open_seconds": 0.65,
+  "item_throw": {
+    "range": 900,
+    "lead": 220,
+    "arming_seconds": 0.7
+  },
+  "box_respawn_seconds": 6.0,
+  "music": {
+    "stream": "res://games/six_servants/audio/race-theme.ogg"
+  },
+  "resources": {
+    "water": {
+      "start": 500,
+      "spacing": 1200,
+      "intake_seconds": 0.8
+    }
+  },
+  "story": "res://games/six_servants/content/story.json"
+}

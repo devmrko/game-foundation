@@ -1,0 +1,17 @@
+{
+  "name": "GameFoundation.Unity",
+  "rootNamespace": "GameFoundation.Unity",
+  "references": [
+    "GameFoundation.Core",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

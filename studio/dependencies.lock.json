@@ -1,0 +1,16 @@
+{
+  "react": {
+    "repository": "https://github.com/devmrko/react-foundation",
+    "revision": "75eaad95aab847e45d7ee39615c1fb86e7b77651",
+    "package": "studio/vendor/devmrko-react-foundation-core-0.1.0.tgz",
+    "sha256": "55578c28b0d8dc5029970c7fcc8f46dfdb569e69b3d3db1500229567dbf96030"
+  },
+  "spring": {
+    "repository": "devmrko/spring-foundation",
+    "revision": "cba4246f250b6ca920cb77159ae6c30822c75586",
+    "binary_lock": "studio/foundation.lock.json",
+    "version": "0.2.0",
+    "bundle": "studio/vendor/spring-foundation-0.2.0-maven.zip",
+    "sha256": "bc4466245ded06bb7850f06cbd52e5ba008cf7fd61f41139787544ab7017079e"
+  }
+}

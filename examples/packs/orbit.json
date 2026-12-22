@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "orbit-signal",
+  "title": "RPG · 궤도 신호",
+  "module": "rpg",
+  "presentation": {"theme": "dungeon"},
+  "rules": {
+    "quest_xp": 120,
+    "level_xp": 100
+  },
+  "start_scene": "field",
+  "player_character": "player",
+  "initial_flags": {
+    "has_letter": false,
+    "complete": false
+  },
+  "flag_labels": {
+    "has_letter": "신호 모듈 수령",
+    "complete": "신호 복구"
+  },
+  "characters": {
+    "player": {
+      "name": "탐사원",
+      "color": "#9bc4ff",
+      "speed": 230
+    },
+    "guide": {
+      "name": "정비사",
+      "color": "#f4a78b",
+      "speed": 80
+    },
+    "archivist": {
+      "name": "관측원",
+      "color": "#ccabff",
+      "speed": 80
+    }
+  },
+  "scenes": {
+    "field": {
+      "name": "우주 정거장",
+      "color": "#202d45",
+      "spawn": [
+        160,
+        250
+      ],
+      "objective": "정비사에게 신호 모듈을 받아 관측실에 전달하세요.",
+      "objects": [
+        {
+          "id": "guide",
+          "behavior": "interact",
+          "character": "guide",
+          "dialogue": "intro",
+          "position": [
+            270,
+            250
+          ]
+        },
+        {
+          "id": "exit",
+          "behavior": "portal",
+          "target": "lookout",
+          "label": "관측실",
+          "position": [
+            855,
+            250
+          ],
+          "when": {
+            "has_letter": true
+          },
+          "locked_text": "숲지기에게 편지를 먼저 받아 주세요."
+        }
+      ],
+      "obstacles": [
+        [
+          420,
+          90,
+          100,
+          140
+        ],
+        [
+          420,
+          330,
+          100,
+          90
+        ]
+      ]
+    },
+    "lookout": {
+      "name": "관측실",
+      "color": "#302943",
+      "spawn": [
+        150,
+        250
+      ],
+      "objective": "관측원에게 신호 모듈을 전달하세요.",
+      "objects": [
+        {
+          "id": "archivist",
+          "behavior": "interact",
+          "character": "archivist",
+          "dialogue": "delivery",
+          "position": [
+            380,
+            250
+          ]
+        },
+        {
+          "id": "return",
+          "behavior": "portal",
+          "target": "field",
+          "label": "정거장",
+          "position": [
+            100,
+            400
+          ]
+        }
+      ],
+      "obstacles": [
+        [
+          650,
+          80,
+          120,
+          110
+        ]
+      ]
+    }
+  },
+  "dialogues": {
+    "intro": {
+      "speaker": "guide",
+      "text": "관측실의 신호가 끊겼습니다. 이 모듈을 전달해 주시겠어요?",
+      "choices": [
+        {
+          "text": "모듈을 받을게요",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag": "has_letter",
+              "value": true
+            },
+            {
+              "type": "goto_dialogue",
+              "target": "accepted"
+            }
+          ],
+          "when": {
+            "has_letter": false
+          }
+        },
+        {
+          "text": "모듈을 가지고 있어요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {
+            "has_letter": true
+          }
+        },
+        {
+          "text": "잠시 둘러볼게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    },
+    "accepted": {
+      "speaker": "guide",
+      "text": "오른쪽 출입구로 관측실에 갈 수 있습니다.",
+      "choices": [
+        {
+          "text": "출발할게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    },
+    "delivery": {
+      "speaker": "archivist",
+      "text": "신호 복구 모듈을 가져오셨나요?",
+      "choices": [
+        {
+          "text": "모듈을 전달합니다",
+          "actions": [
+            {
+              "type": "set_flag",
+              "flag": "complete",
+              "value": true
+            },
+            {
+              "type": "goto_dialogue",
+              "target": "complete"
+            }
+          ],
+          "when": {
+            "has_letter": true,
+            "complete": false
+          }
+        },
+        {
+          "text": "이미 전달했어요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {
+            "complete": true
+          }
+        },
+        {
+          "text": "대화를 마칠게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    },
+    "complete": {
+      "speaker": "archivist",
+      "text": "신호를 복구했습니다. 퀘스트 보상으로 경험치를 얻었습니다.",
+      "choices": [
+        {
+          "text": "완료",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    }
+  }
+}

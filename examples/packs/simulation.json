@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "garden-lab",
+  "title": "시뮬레이션 · 작은 정원",
+  "module": "simulation",
+  "presentation": {"theme": "meadow"},
+  "rules": {
+    "coins": 10,
+    "seed_cost": 2,
+    "harvest_value": 5,
+    "grow_seconds": 6,
+    "target_harvests": 3
+  },
+  "start_scene": "field",
+  "player_character": "player",
+  "initial_flags": {
+    "complete": false
+  },
+  "flag_labels": {
+    "complete": "완료"
+  },
+  "characters": {
+    "player": {
+      "name": "플레이어",
+      "color": "#75d8c0",
+      "speed": 180
+    },
+    "guide": {
+      "name": "안내자",
+      "color": "#f6ce7e",
+      "speed": 80
+    }
+  },
+  "scenes": {
+    "field": {
+      "name": "시뮬레이션 · 작은 정원",
+      "color": "#1e332f",
+      "spawn": [
+        160,
+        250
+      ],
+      "objective": "중앙 밭에서 Space로 씨앗 심기 → 물 주기 → 성장 후 수확. 3회 수확하세요.",
+      "objects": [
+        {
+          "id": "guide",
+          "behavior": "interact",
+          "character": "guide",
+          "dialogue": "intro",
+          "position": [
+            180,
+            100
+          ]
+        }
+      ],
+      "obstacles": []
+    }
+  },
+  "dialogues": {
+    "intro": {
+      "speaker": "guide",
+      "text": "씨앗은 자원 2개, 수확은 자원 5개입니다. 심고 물을 주면 6초 동안 자랍니다. 밭 가까이에서 Space를 눌러 주세요.",
+      "choices": [
+        {
+          "text": "시작할게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    }
+  }
+}

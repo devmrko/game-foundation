@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="GFArtTheme" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/crate.png" id="1_efx3d"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/coin_anim_f0.png" id="2_vtx5d"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/flask_big_green.png" id="3_jfiwi"]
+[ext_resource type="Script" path="res://addons/game_foundation/presentation/art_theme.gd" id="4_cl7pd"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/atlas_floor-16x16.png" id="5_6fyv3"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/wall_mid.png" id="6_ddyd2"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/weapon_regular_sword.png" id="7_rcu7u"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v2vjm"]
+texture = ExtResource("5_6fyv3")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gik8k"]
+sources/0 = SubResource("TileSetAtlasSource_v2vjm")
+
+[resource]
+script = ExtResource("4_cl7pd")
+default_skin = "human_explorer"
+npc_skin = "human_guide"
+id = "dungeon"
+label = "돌의 던전 · 0x72"
+tile_set = SubResource("TileSet_gik8k")
+floor_tiles = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0)])
+path_tile = Vector2i(1, 0)
+wall = ExtResource("6_ddyd2")
+crate = ExtResource("1_efx3d")
+pickup = ExtResource("2_vtx5d")
+plant = ExtResource("3_jfiwi")
+weapon = ExtResource("7_rcu7u")
+particle_color = Color(0.63529414, 0.78431374, 1, 1)

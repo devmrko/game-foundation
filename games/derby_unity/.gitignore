@@ -1,0 +1,14 @@
+# Unity
+Library/
+Temp/
+Logs/
+Builds/
+UserSettings/
+obj/
+.vs/
+*.csproj
+*.sln
+# 배포 산출물 (deploy/README.md 순서로 다시 만든다)
+deploy/*.tar.gz
+deploy/*.gz
+deploy/rooms-publish/
