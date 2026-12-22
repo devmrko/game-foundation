@@ -1,0 +1,139 @@
+# 구성과 재사용 안내
+
+이 저장소는 게임을 여러 개 만들 때 반복되는 부분을 공통으로 모아 둔 곳입니다. **게임마다 다른 것**(규칙 세부, 그림, 이야기)은 각 게임 폴더에 두고, **여러 게임이 같이 쓰는 것**(실행 계약, 방 서버, 화면 부품, 확인 도구)은 공통 폴더에 둡니다.
+
+엔진에 따라 두 갈래로 나뉩니다.
+
+| 갈래 | 공통 부분 | 이 공통 부분을 쓰는 게임 예 |
+|---|---|---|
+| Godot | `addons/game_foundation` | `games/six_servants`(2D 경주), `games/chess_coach`(웹 체스) |
+| Unity·C# | `experiments/unity_core` | `games/derby_unity`(3D 경마, [casualaigame.online/derby](https://casualaigame.online/derby/)) |
+
+## 한눈에 보기
+
+```
+addons/game_foundation/        Godot 공통 SDK
+  kits/                        게임 실행 계약(GameKit·GameSession)과 오목·3D 스포츠 키트
+  network/                     방 서버·방 서비스(방 만들기, 자리, 재접속, 채팅)
+  modules/                     장르 모듈(아케이드, 액션, RPG, 시뮬레이션, 스포츠)
+  characters/  ui/  three_d/   캐릭터 설정, 화면 부품, 3D 보조
+experiments/unity_core/        Unity·C# 공통
+  packages/com.devmrko.game-foundation/
+    Runtime/Core/              엔진 없는 C# 규칙(Unity·서버 공용)
+      GameContract.cs          게임 실행 계약
+      Network/                 방 규칙 계약(IRoomGame), 방 클라이언트
+      HorseRace/               경마 규칙·시뮬레이터·예측
+      View/                    끌어서 고르기, 이름표 겹침 정리
+      Arcade/ Pickup/ Race/    아이템·구간·경주 규칙
+    Runtime/Unity/             Unity 화면 부품(UI, 캡처 연결, 2D 렌더)
+  server/                      .NET 방 서버(공통 방 서버 + 경마 방)
+  tests/                       엔진 없이 도는 공통 검사(dotnet run)
+  tools/                       웹 화면 자동 캡처, 경주 접전 측정
+games/                         공통 부분을 쓰는 실제 게임
+studio/                        웹 제작 도구(Java + React)
+scripts/  deploy/  docs/       생성·검사 스크립트, 배포 설정, 설계·검증 문서
+```
+
+## 구성 요소별 재사용 방법
+
+### 1. 게임 실행 계약 — 규칙과 화면을 나누는 틀
+
+- **하는 일:** 게임 규칙을 화면 없이 돌립니다. 모든 규칙은 다섯 동작으로 다룹니다.
+  - `dispatch`: 명령 넣기
+  - `advance`: 시간 진행
+  - `view`: 보이는 상태 받기
+  - `snapshot`: 저장
+  - `restore`: 복원
+- **장점:** 같은 규칙을 화면, 서버, 테스트에서 그대로 씁니다.
+- **위치:** Godot `addons/game_foundation/kits/`, C# `Runtime/Core/GameContract.cs`
+- **쓰는 법:** 새 게임 규칙을 키트 하나로 만들고 세션에 넣습니다.
+
+```gdscript
+var game = GFGameSession.new(GFGomokuKit.new({"size": 15}))
+game.dispatch("black", {"type": "place", "x": 7, "y": 7})
+```
+
+- 자세히: [실행 계약 안내](../addons/game_foundation/kits/README.md)
+
+### 2. 방 서버 — 친구와 같이 하는 게임
+
+- **하는 일:** 방을 만들고, 코드로 들어가고, 모두에게 같은 상태를 보냅니다. 서버가 규칙을 실행해 판정합니다.
+- **위치:**
+  - Godot: `addons/game_foundation/network/`
+  - C#: `Runtime/Core/Network/IRoomGame.cs`(규칙 계약), `NamedRoomClient.cs`(클라이언트), `experiments/unity_core/server/`(.NET 서버)
+- **쓰는 법:** 새 게임은 `IRoomGame`을 구현한 규칙 클래스 하나만 만들면 됩니다. 방 관리와 접속은 공통 서버가 맡습니다.
+- 자세히: [방 서버 안내](../experiments/unity_core/server/README.md)
+
+### 3. 엔진 없는 C# 규칙 — Unity와 서버가 같은 결과를 내게
+
+- **하는 일:** `Runtime/Core`는 Unity를 참조하지 않습니다. 같은 코드를 Unity 게임과 .NET 서버가 함께 씁니다.
+  - 같은 시드면 어디서 돌려도 같은 결과가 나옵니다.
+  - 그래서 "서버와 화면 결과가 다르다"는 문제가 생기지 않습니다.
+- **예:**
+  - `HorseRace/`: 말 능력, 각질, 스퍼트, 지구력, 사고, 예측 배당까지 갖춘 경주 시뮬레이터
+  - `View/DragStepper`: 화면을 좌우로 끌어 목록에서 한 칸씩 고르기
+  - `View/LabelDeclutter`: 화면에서 겹치는 이름표를 우선순위대로 숨기기
+- **쓰는 법:**
+  - Unity 프로젝트의 `Packages/manifest.json`에 한 줄을 넣습니다.
+    ```json
+    "com.devmrko.game-foundation": "file:../../../experiments/unity_core/packages/com.devmrko.game-foundation"
+    ```
+  - 서버나 도구에서는 `experiments/unity_core/src/GameFoundation.Core/GameFoundation.Core.csproj`를 참조합니다.
+- **규칙을 바꾸면:**
+  - `cd experiments/unity_core/tests/GameFoundation.Core.Tests && dotnet run -c Release`로 검사를 돌립니다. 경주 밸런스 검사도 들어 있습니다.
+  - 같은 코어를 쓰는 서버도 다시 배포해야 결과가 맞습니다.
+- 자세히: [Unity 코어 안내](../experiments/unity_core/README.md), [경마 규칙 설계](design/0041-horse-race-core.md)
+
+### 4. Unity 화면 부품
+
+- **하는 일:** 여러 Unity 게임이 같이 쓰는 화면 코드입니다.
+
+| 부품 | 하는 일 |
+|---|---|
+| `NativeUiSurface` | 코드로 만드는 UI 틀(패널, 버튼, 글꼴) |
+| `CaptureProbe` | 자동 플레이 캡처 연결 |
+| `PointerInput` | 손가락이나 마우스가 버튼 위인지 확인 |
+| `JsonRoomTransport` | 방 서버와 웹소켓 통신 |
+
+- **위치:** `Runtime/Unity/`
+- **쓰는 법:** 패키지를 연결하면 `using GameFoundation.Unity;`로 바로 씁니다.
+
+### 5. 확인 도구 — 사람이 화면을 일일이 보지 않고 확인
+
+- **웹 화면 자동 캡처**(`tools/web-capture`)
+  - 헤드리스 크롬으로 게임을 열고, 게임이 남기는 로그에 맞춰 장면을 찍습니다.
+  - 휴대폰 화면 흉내와 실제 터치 끌기도 됩니다.
+  - 게임 쪽에서는 `CaptureProbe.Shot(...)`만 부르면 됩니다.
+- **경주 접전 측정**(`tools/raceaudit`)
+  - 경주를 수천 번 돌려 1·2위 차이, 역전 비율, 말별 승률을 냅니다.
+- 자세히: [공통 도구 안내](../experiments/unity_core/tools/README.md)
+
+### 6. Godot 장르 모듈과 새 게임 만들기
+
+- **하는 일:** 템플릿으로 새 Godot 게임 폴더를 만듭니다. 공통 SDK는 버전과 해시가 고정된 의존성으로 들어갑니다.
+- **쓰는 법:**
+
+```sh
+python3 scripts/new-game.py --template arcade --id my-game --title '나의 게임' --output ../my-game
+```
+
+- 고칠 곳은 새 게임의 `content/`와 `main.gd`입니다.
+- 공통 SDK(`addons/game_foundation/`)는 원본에서 고친 뒤 다시 설치합니다.
+- 자세히: [소비 프로젝트 안내](../addons/game_foundation/CONSUMER_GUIDE.md)
+
+### 7. 실제 게임 — 공통 부분을 어떻게 쓰는지 보는 예
+
+| 게임 | 엔진 | 공통 부분에서 가져다 쓰는 것 | 게임에만 있는 것 |
+|---|---|---|---|
+| `games/derby_unity` 사계 마장 | Unity WebGL | 경마 규칙, 방 서버, 끌기·이름표 정리, UI 틀, 캡처 | 3D 말·기수, 카메라 연출, 패러디 의상 |
+| `games/six_servants` 여섯 하인 | Godot | 실행 계약, 방 서비스, 캐릭터 설정 | 인물 능력, 그림, 이야기, 음악 |
+| `games/chess_coach` 한수씩 체스 | Godot Web | 키트·세션, 테마, 글꼴 | 체스 규칙, 학습 과제, 기물 그림 |
+
+- 새 게임을 만들 때는 가장 비슷한 게임 폴더를 먼저 보고, 그 게임이 공통 부분을 어디서 부르는지 따라가면 빠릅니다.
+- 시행착오 기록 예: [사계 마장 개발 기록](../games/derby_unity/docs/dev-log.md)
+
+## 공통에 새로 넣을 때 기준
+
+- **두 게임 이상이 쓸 것**만 공통으로 옮깁니다. 한 게임 전용 연출은 게임 폴더에 둡니다.
+- **규칙은 엔진 없는 코어에** 넣고 공통 검사를 붙입니다(`tests/`). Unity나 Godot에 묶이는 코드는 화면 쪽(`Runtime/Unity`, `addons/...`)에 둡니다.
+- **계정 정보와 비밀값은 저장소에 넣지 않습니다.** 배포에 필요한 값은 환경 변수로 받습니다([배포 안내](../deploy/oke/README.md)).

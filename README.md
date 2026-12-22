@@ -4,6 +4,8 @@
 
 현재는 **제작 알파**입니다. 자연어 이미지 생성·수정 어댑터는 있으나 실제 API 계정 연결 검증을 마치지 않았습니다. Meshy/3D 생성·자연어 이야기 생성은 미구현입니다. 온라인 예제는 오목과2인 경주 범위입니다. 장기 목표와 [다장르 공통화 설계](docs/design/0007-multi-genre-foundation.md)를 현재 기능으로 계산하지 않습니다. 레이싱은 여섯 하인의 2D 달리기 예제이며 자동차 물리·도시 키트는 없습니다. 농구·RTS·체스·홀덤 키트도 아직 없습니다.
 
+**처음 보시면 [구성과 재사용 안내](docs/structure.md)부터 읽으세요.** 폴더별로 무엇이 있고 다른 게임에서 어떻게 가져다 쓰는지 정리했습니다.
+
 ## 공통 패키지와 게임 소스
 
 `addons/game_foundation`은 공통 SDK이고, 여섯 하인의 능력·규칙·화면·그림·이야기는 별도 [게임 소스](games/six_servants/README.md)에 있습니다. SDK 0.8 패키지에는 이 게임을 포함하지 않습니다. 생성 게임은 ZIP 패키지의 버전·SHA-256과 설치 파일 해시를 고정하며, 다른 게임을 만들 때 여섯 하인의 코드를 함께 수정할 필요가 없습니다.
@@ -12,12 +14,12 @@
 
 ## 첫 독립 게임 실행
 
-Python3.10+와 Godot4.7.2가 필요합니다. 기본 SDK/단일 기기 예제에는 Studio·Java·React·생성 API 계정이 필요하지 않습니다. 저장소는 현재 비공개이므로 clone에는 접근 권한이 있어야 합니다.
+Python3.10+와 Godot4.7.2가 필요합니다. 기본 SDK/단일 기기 예제에는 Studio·Java·React·생성 API 계정이 필요하지 않습니다. 저장소는 공개입니다.
 
 macOS에서 새 폴더에 가져와 실행하는 기본 경로입니다.
 
 ```sh
-git clone --branch review/reuse-readiness https://github.com/devmrko/game-foundation.git
+git clone https://github.com/devmrko/game-foundation.git
 cd game-foundation
 bash scripts/setup-godot.sh
 export GODOT_BIN="$PWD/.tools/Godot.app/Contents/MacOS/Godot"
