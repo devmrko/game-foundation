@@ -50,3 +50,12 @@
   - 달리기는 시드 3개가 거의 같은 동작이었습니다. 동작 시트(서로 다른 4칸)를 만들려면 칸마다 자세를 따로 지시해야 합니다(4단계).
   - 모아 보기: `assets/0042/stretch-standing-sheet.png`, `assets/0042/stretch-running-sheet.png`
   - **사용자 판단(2026-12-23): "너무 좋은데?"** 위 두 모아 보기를 보고 승인했습니다. 2단계 완료.
+- **2026-12-23 6단계 먼저 시험(사용자 요청 "3d로는 안해봐?"):** 이 PC의 ComfyUI 0.48에 로컬 3D 생성 노드(TRELLIS.2, Pixal3D, Hunyuan3D 2)가 들어 있었습니다. 기본 템플릿 `3d_pixal3d_trellis2_image_to_model`의 모델 7개(약 15GB)를 받고, 템플릿을 API 형식으로 바꾸는 `tools/character/comfy3d.py`를 만들었습니다.
+  - 원본: 2단계 도구로 만든 앞쪽 시점 그림(`--view three_quarter`, 시드 4001)
+  - TRELLIS.2 단독(`--trellis-only`): 172초. 모양과 뒷면은 나왔지만 색이 어둡고 갈색으로 바뀌었습니다(텍스처 자체가 원본 색을 잃음).
+  - 기본 방식(Pixal3D 카메라 추정 + TRELLIS.2): 125초. 금발, 적갈색 바지, 가방, 접은 소매가 원본과 맞고 뒷면도 자연스럽습니다. 재킷은 청록보다 파랗게 나왔습니다.
+  - 결과 GLB 약 50MB(면 약 70만 개). 웹 게임에 넣으려면 면 수를 줄여야 합니다(템플릿의 DecimateMesh 값).
+  - 뼈대(리깅)와 동작은 없습니다. 움직이게 하려면 별도 단계가 필요합니다.
+  - 네 방향 캡처: `assets/0042/stretch-3d-turn.png`. 보기 페이지: `tools/character/viewer.html?src=<glb>`(로컬 서버 필요)
+  - 미확인: 사용자 판단, 게임 엔진(Unity·Godot)에 넣어 본 것.
+

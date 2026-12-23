@@ -27,7 +27,9 @@ class CharacterDefinitionTest(unittest.TestCase):
         self.assertEqual(len(errors), 6, errors)
 
     def test_prompt_keeps_one_figure_and_no_accessories(self):
-        text = character.prompt(self.base)
+        plain = copy.deepcopy(self.base)
+        plain["look"]["accessories"] = []
+        text = character.prompt(plain)
         self.assertIn("EXACTLY ONE person", text)
         self.assertIn("strict side profile facing RIGHT", text)
         self.assertIn("NO accessories", text)

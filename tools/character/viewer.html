@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 캐릭터 보기</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>html,body{margin:0;height:100%;background:#e9ecef;font-family:sans-serif}model-viewer{width:100%;height:100%}p{position:fixed;left:12px;top:8px;margin:0;color:#333}</style></head>
+<body><p>끌어서 돌려 보세요. 휠로 확대합니다.</p>
+<model-viewer id="m" src="" camera-controls auto-rotate shadow-intensity="1" exposure="1" environment-image="neutral"></model-viewer>
+<script>const q=new URLSearchParams(location.search);const v=q.get('orbit');const m=document.getElementById('m');m.src=q.get('src')||'model.glb';if(v){m.removeAttribute('auto-rotate');m.setAttribute('camera-orbit',v)}
+m.addEventListener('load',async()=>{console.log('[Viewer] loaded');
+if(!location.search.includes('capture'))return;m.removeAttribute('auto-rotate');const w=t=>new Promise(r=>setTimeout(r,t));
+for(const [n,o] of [['front','0deg 80deg auto'],['side','90deg 80deg auto'],['back','180deg 80deg auto'],['quarter','35deg 70deg auto']]){m.cameraOrbit=o;m.jumpCameraToGoal();await w(1500);console.log('[ViewerCapture] shot '+n);await w(700);}
+console.log('[ViewerCapture] finished');});</script></body></html>

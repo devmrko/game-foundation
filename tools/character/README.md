@@ -45,6 +45,20 @@ python tools/character/character.py generate tools/character/examples/stretch.js
 
 배경 제거는 지시문에서 단색 배경을 요구하고 테두리에서 같은 색을 지우는 방식입니다. 캐릭터가 테두리에 닿거나 배경과 같은 색이면 덜 지워집니다.
 
+## 3D 모델 만들기
+
+그림 한 장으로 색 입힌 3D 모델(GLB)을 만듭니다. 원본은 앞쪽 시점이 좋습니다(`generate --view three_quarter`).
+
+```sh
+python tools/character/comfy3d.py out/stretch/stretch-standing-4001-raw.png --out out/stretch-3d
+```
+
+- 결과 GLB는 ComfyUI의 `output/3d/`에 생깁니다. RTX 4070 SUPER에서 약 2분 걸립니다.
+- 모델 파일 7개(약 15GB)가 ComfyUI `models/`에 있어야 합니다. 목록은 `comfy3d.py` 맨 위에 있습니다.
+- `--trellis-only`는 Pixal3D 없이 돌리지만, 시험에서 색이 어둡게 바뀌어 권하지 않습니다.
+- 보기: GLB와 `viewer.html`을 같은 폴더에 두고 `python -m http.server`로 연 뒤 `viewer.html?src=파일.glb`. `?capture`를 붙이면 네 방향 캡처 신호를 냅니다(`experiments/unity_core/tools/web-capture`).
+- 뼈대와 동작은 없습니다. 파일이 약 50MB라 웹 게임에는 면 수를 줄여 써야 합니다.
+
 ## 검사
 
 ```sh

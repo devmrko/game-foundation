@@ -104,7 +104,7 @@ SIZES = {"standing": (768, 1024), "running": (1024, 1024), "portrait": (1024, 10
 
 
 def generate(definition, out_dir, pose="standing", count=3, seed=None, height=256,
-             base_url="http://127.0.0.1:8188"):
+             base_url="http://127.0.0.1:8188", view=None):
     """Makes count candidates with the local ComfyUI: raw image, cut-out sprite, contact sheet, provenance."""
     import datetime
     import os
@@ -119,6 +119,8 @@ def generate(definition, out_dir, pose="standing", count=3, seed=None, height=25
     if not client.available():
         raise ValueError("ComfyUI(%s)가 응답하지 않습니다. run_nvidia_gpu.bat로 먼저 켭니다." % base_url)
     os.makedirs(out_dir, exist_ok=True)
+    if view:
+        definition = dict(definition, view=view)
     text = prompt(definition, pose)
     width, image_height = SIZES[pose]
     start = seed if seed is not None else random.randrange(1, 2 ** 31)
@@ -167,6 +169,7 @@ def main(argv=None):
             command.add_argument("--seed", type=int)
             command.add_argument("--height", type=int, default=256)
             command.add_argument("--comfy", default="http://127.0.0.1:8188")
+            command.add_argument("--view", choices=sorted(VIEWS), help="정의의 view 대신 쓸 시점(3D 원본은 front나 three_quarter)")
     args = parser.parse_args(argv)
     if not args.command:
         parser.print_help()
@@ -184,7 +187,7 @@ def main(argv=None):
         print(prompt(definition, args.pose))
     else:
         try:
-            generate(definition, args.out, args.pose, args.count, args.seed, args.height, args.comfy)
+            generate(definition, args.out, args.pose, args.count, args.seed, args.height, args.comfy, args.view)
         except Exception as error:
             print("오류: %s" % error, file=sys.stderr)
             return 1
