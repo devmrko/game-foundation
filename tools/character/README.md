@@ -47,10 +47,10 @@ python tools/character/character.py generate tools/character/examples/stretch.js
 
 ## 3D 모델 만들기
 
-그림 한 장으로 색 입힌 3D 모델(GLB)을 만듭니다. 원본은 앞쪽 시점이 좋습니다(`generate --view three_quarter`).
+그림 한 장으로 색 입힌 3D 모델(GLB)을 만듭니다. 원본은 3D용으로 따로 만듭니다: `generate --pose apose --view front --style render`(외곽선 없는 매끈한 렌더, A자세, 정면). 외곽선 있는 손그림을 넣으면 선이 얼룩으로 찍히고 얼굴이 뭉개집니다.
 
 ```sh
-python tools/character/comfy3d.py out/stretch/stretch-standing-4001-raw.png --out out/stretch-3d
+python tools/character/comfy3d.py out/stretch-3d/stretch-apose-5002-raw.png --out out/stretch-3d
 ```
 
 - 결과 GLB는 ComfyUI의 `output/3d/`에 생깁니다. RTX 4070 SUPER에서 약 2분 걸립니다.

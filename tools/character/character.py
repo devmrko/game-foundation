@@ -24,7 +24,12 @@ POSES = {
     "standing": "standing still in a relaxed neutral pose, arms at the sides",
     "running": "running mid-stride, one leg forward and the opposite arm forward",
     "portrait": "head and shoulders portrait",
+    "apose": "standing straight in an A-pose, arms straight and angled 30 degrees away from the body, legs slightly apart",
 }
+# Source images for image-to-3D: outlines and flat paint get baked into the texture as stains, so the 3D
+# source is drawn as a smooth render instead of the definition's 2D style.
+RENDER_STYLE = ("stylized 3D game character render, smooth clean surfaces, soft even studio lighting, "
+                "NO outlines, NO ink lines, NO hatching, NO painted texture strokes")
 LOOK_FIELDS = ("body", "outfit", "hair")
 ID_PATTERN = re.compile(r"^[a-z][a-z0-9_-]{0,39}$")
 COLOR_PATTERN = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -100,11 +105,11 @@ def load(path):
         return json.load(handle)
 
 
-SIZES = {"standing": (768, 1024), "running": (1024, 1024), "portrait": (1024, 1024)}
+SIZES = {"standing": (768, 1024), "running": (1024, 1024), "portrait": (1024, 1024), "apose": (768, 1024)}
 
 
 def generate(definition, out_dir, pose="standing", count=3, seed=None, height=256,
-             base_url="http://127.0.0.1:8188", view=None):
+             base_url="http://127.0.0.1:8188", view=None, style=None):
     """Makes count candidates with the local ComfyUI: raw image, cut-out sprite, contact sheet, provenance."""
     import datetime
     import os
@@ -121,6 +126,8 @@ def generate(definition, out_dir, pose="standing", count=3, seed=None, height=25
     os.makedirs(out_dir, exist_ok=True)
     if view:
         definition = dict(definition, view=view)
+    if style:
+        definition = dict(definition, style=RENDER_STYLE if style == "render" else style)
     text = prompt(definition, pose)
     width, image_height = SIZES[pose]
     start = seed if seed is not None else random.randrange(1, 2 ** 31)
@@ -169,6 +176,7 @@ def main(argv=None):
             command.add_argument("--seed", type=int)
             command.add_argument("--height", type=int, default=256)
             command.add_argument("--comfy", default="http://127.0.0.1:8188")
+            command.add_argument("--style", help="정의의 style 대신 쓸 문장. render는 3D 변환용 매끈한 렌더 그림체")
             command.add_argument("--view", choices=sorted(VIEWS), help="정의의 view 대신 쓸 시점(3D 원본은 front나 three_quarter)")
     args = parser.parse_args(argv)
     if not args.command:
@@ -187,7 +195,7 @@ def main(argv=None):
         print(prompt(definition, args.pose))
     else:
         try:
-            generate(definition, args.out, args.pose, args.count, args.seed, args.height, args.comfy, args.view)
+            generate(definition, args.out, args.pose, args.count, args.seed, args.height, args.comfy, args.view, args.style)
         except Exception as error:
             print("오류: %s" % error, file=sys.stderr)
             return 1
