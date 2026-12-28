@@ -41,7 +41,7 @@ SHEET_TEXT = (
 RENDER_STYLE = ("stylized 3D game character render, smooth clean surfaces, soft even studio lighting, "
                 "NO outlines, NO ink lines, NO hatching, NO painted texture strokes")
 # The backdrop is removed by colour, so it must differ from every part: white hair vanishes on the light one.
-BACKDROPS = {"light": "light gray", "dark": "dark charcoal gray"}
+BACKDROPS = {"light": "light gray", "dark": "dark charcoal gray", "middle": "medium gray (#808080)"}
 EXAGGERATE = ("ears", "belly")                     # exaggerate.py
 MOVES = ("stretch", "shiver", "dodge", "inflate")  # signature.py
 LOOK_FIELDS = ("body", "outfit", "hair")
@@ -71,7 +71,7 @@ def check(definition):
                 definition.get("parts", {}), dict) else []
     if (pale or re.search(r"\b(white|silver|platinum)\b", str((definition.get("look") or {}).get("hair", "")) if isinstance(
             definition.get("look"), dict) else "")) and definition.get("backdrop", "light") == "light":
-        errors.append("밝은 머리는 밝은 배경과 함께 지워집니다. backdrop을 dark로 적습니다.")
+        errors.append("밝은 부위는 밝은 배경과 함께 지워집니다. backdrop을 dark로, 검은 부위도 있으면 middle로 적습니다.")
     if not str(definition.get("style", "")).strip():
         errors.append("style(그림체 문장)이 비어 있습니다.")
     if not str(definition.get("summary_ko", "")).strip():

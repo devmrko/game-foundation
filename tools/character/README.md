@@ -118,7 +118,7 @@ python tools/character/model.py check <폴더>/stretch-mid.glb --profile tools/c
 - 동작 파일은 Mixamo에서 T자세, In Place로 받은 이진 FBX입니다.
 - 정의에 `parts`가 있어야 합니다. 부위마다 시트에서 보이는 색(`colour`, 0~255)과 나올 수 있는 위치(`where`)를 적습니다. 위치는 키에 대한 비율이고 `y`는 발에서부터, `x`는 몸 가운데에서부터입니다. `hair`와 `skin`은 꼭 있어야 합니다.
 - 얼굴 인식 모델 `models/detection/mediapipe_face_fp32.safetensors`(huggingface.co/Comfy-Org/mediapipe, Apache 2.0)가 필요합니다. 정면만 인식을 쓰고, 옆은 이마·코·턱 윤곽으로 맞춥니다.
-- 머리가 희거나 밝으면 정의에 `"backdrop": "dark"`를 적습니다. 밝은 배경에서는 머리가 배경과 함께 지워져 `check`가 막습니다.
+- 머리가 희거나 밝으면 정의에 `"backdrop": "dark"`를 적습니다. 밝은 배경에서는 머리가 배경과 함께 지워져 `check`가 막습니다. 흰 옷과 검은 신발이 같이 있으면 어두운 배경도 못 쓰므로 `"middle"`(중간 회색)을 적습니다.
 - 사람 얼굴이 아닌 캐릭터는 `paint` 단계에서 멈춥니다. 아직 다루지 않습니다.
 - 같은 몸에 다른 머리를 붙이려면 두 캐릭터를 각각 위 명령으로 만든 뒤 `swap.py`를 씁니다(약 10초). 정의의 `swap`에 머리 모델에서 가져올 부위와 위치를 적습니다. 목도리처럼 목을 덮는 부위를 적으면 그 밑에 이음새를 숨기고, `hair`와 `skin`만 적으면 맨목끼리 둘레를 맞춰 잇습니다(`neck.py`). 두 모델의 쉬는 자세가 같아야 합니다. 머리카락이나 옷깃이 목을 다 덮어 맨살 단면이 없으면 멈춥니다. 뼈대와 동작은 몸 쪽 것을 쓰고 옷 색은 새 정의의 색으로 바뀝니다.
   `python tools/character/swap.py <정의> --head <머리 폴더>/04-toon.glb --body <몸 폴더>/04-toon.glb --body-definition <몸 정의> --profile <프로필> --out <폴더>`

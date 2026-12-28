@@ -139,6 +139,13 @@ class BackdropTest(unittest.TestCase):
         alpha = np.array(imaging.cut_out(picture))[..., 3]
         self.assertEqual((alpha > 0).sum(), 20 * 40)
 
+    def test_middle_backdrop_keeps_white_and_black(self):
+        picture = Image.new("RGB", (60, 60), (128, 128, 128))
+        picture.paste((225, 224, 226), (20, 10, 40, 30))
+        picture.paste((24, 22, 23), (20, 30, 40, 50))
+        alpha = np.array(imaging.cut_out(picture))[..., 3]
+        self.assertEqual((alpha > 0).sum(), 20 * 40)
+
     def test_white_hair_needs_the_dark_backdrop(self):
         definition = character.load(os.path.join(HERE, "examples", "frost-mid.json"))
         self.assertEqual(character.check(definition), [])
