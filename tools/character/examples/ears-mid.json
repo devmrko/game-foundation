@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "ears-mid",
+  "name": "귀 밝은 하인(3D 중간 버전)",
+  "kind": "person",
+  "summary_ko": "늘어나는 하인과 같은 키 크고 마른 몸. 굵은 덩어리로 위로 뻗친 주황색 머리, 옆으로 튀어나온 아주 큰 귀, 끝이 붉은 긴 코, 입을 다문 밝은 웃음. 목이 드러나는 열린 옷깃의 아이보리 셔츠, 앞을 연 보라색 재킷(긴소매, 자수 없음), 황갈색 바지, 끈 없는 갈색 부츠. 가방 없음.",
+  "look": {
+    "body": "comically huge oversized ears sticking straight out sideways, each ear as tall as half of the head from eyebrow to chin, wide open ear shells clearly visible from the front, very tall and thin young adult man with long skinny legs and arms, long bare neck, long pointed nose with a slightly red tip, big cheerful closed-mouth grin, expressive dark eyebrows, large round eyes with big black pupils",
+    "outfit": "fitted plain purple jacket worn open, with long smooth sleeves down to the wrists and simple thick lapels, open-collar ivory shirt, khaki tan trousers with straight plain hems over the boots, chunky smooth brown leather boots without laces",
+    "hair": "short messy orange-red hair in big thick chunky locks swept upward, swept away from the ears, whole ears and nape uncovered",
+    "accessories": []
+  },
+  "palette": ["#6b3a7d", "#f1ead8", "#b98f55"],
+  "style": "hand-drawn storybook cartoon caricature, confident ink outlines, exaggerated proportions, warm painted shading",
+  "parts": {
+    "jacket": { "colour": [122, 58, 105], "where": [{ "y": [0.46, 0.83], "x": [0, 0.27] }] },
+    "shirt": { "colour": [240, 225, 208], "where": [{ "y": [0.55, 0.835], "x": [0, 0.07], "z": [-0.076, 9] }] },
+    "trousers": { "colour": [159, 120, 77], "where": [{ "y": [0.05, 0.6], "x": [0, 0.162] }] },
+    "hair": { "colour": [203, 88, 36], "where": [{ "y": [0.8, 1] }] },
+    "skin": { "colour": [224, 151, 126], "where": [{ "x": [0.2, 9] }, { "y": [0.75, 1], "x": [0, 0.1] }] },
+    "boots": { "colour": [128, 72, 56], "where": [{ "y": [0, 0.115] }] }
+  },
+  "exaggerate": { "ears": 1.9 },
+  "swap": { "hair": [{}], "skin": [{}] },
+  "signature": { "move": "dodge", "amount": 1 },
+  "view": "side",
+  "confirmed": true,
+  "source": "games/six_servants/art/servants-v1.png 세 번째(승인 자산)를 보고 씀. 자수, 가방, 접은 소매, 신발 끈을 뺌. 사용자가 2026-12-23 진행을 맡김(\"끝까지 해봐\"), 시트 선택은 에이전트."
+}

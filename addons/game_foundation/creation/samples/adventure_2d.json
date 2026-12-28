@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "adventure-2d",
+  "dimension": "2d",
+  "characters": {
+    "player": "res://addons/game_foundation/creation/templates/player_2d.json",
+    "guide": "res://addons/game_foundation/creation/templates/guide_2d.json",
+    "archivist": "res://addons/game_foundation/creation/templates/archivist_2d.json"
+  },
+  "worlds": {
+    "field": "res://addons/game_foundation/creation/templates/world_2d.json",
+    "lookout": "res://addons/game_foundation/creation/templates/world_2d.json"
+  },
+  "story": "res://addons/game_foundation/creation/samples/story.json",
+  "title": "캐릭터·배경·이야기"
+}

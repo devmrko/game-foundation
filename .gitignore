@@ -1,0 +1,20 @@
+.godot/
+.tools/
+build/
+.DS_Store
+*.tmp
+__pycache__/
+studio/server/target/
+studio/server/build/
+studio/web/node_modules/
+studio/web/dist/
+.env
+tools/comfy-root.txt
+
+experiments/**/bin/
+experiments/**/obj/
+
+# Generated pictures are not published here (docs/generated-assets.md)
+addons/game_foundation/art/hero/*.png
+addons/game_foundation/art/guide/*.png
+docs/design/assets/

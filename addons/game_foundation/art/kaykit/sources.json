@@ -1,0 +1,14 @@
+{
+  "creator": "Kay Lousberg",
+  "pack": "KayKit Character Pack Adventures 1.0",
+  "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+  "revision": "672074b73ba276876a19e8816ecdc5241817ab47",
+  "license": "CC0-1.0",
+  "retrieved_on": "2026-11-25",
+  "unmodified": true,
+  "sha256": {
+    "Rogue.glb": "e825437cd4d2ee9c1960b517a74a69101e33eb409ae7fa8cedc7134a998fbb7d",
+    "Mage.glb": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d",
+    "LICENSE.txt": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+  }
+}

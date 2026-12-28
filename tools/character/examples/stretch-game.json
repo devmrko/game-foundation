@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "stretch-game",
+  "name": "늘어나는 하인(3D 게임용 단순형)",
+  "kind": "person",
+  "summary_ko": "stretch와 같은 사람을 3D 게임용으로 단순하게 만든 것. 헝클어진 금발은 굵은 덩어리, 길고 뾰족한 코. 접지 않은 긴소매 청록 재킷(자수·단추 없음), 단순한 옷깃의 아이보리 셔츠, 접지 않은 적갈색 바지, 끈 없는 갈색 부츠. 굵은 끈 하나로 멘 각진 갈색 가방.",
+  "look": {
+    "body": "very tall and thin adult man with long skinny legs and arms, long pointed nose, big cheerful closed-mouth smile, simple round eyes with large solid black pupils",
+    "outfit": "plain teal jacket worn closed, long straight sleeves reaching the wrists with NO rolled cuffs, NO embroidery, NO buttons, NO pockets; small flat ivory shirt collar close to the neck; plain straight rust-orange trousers with NO rolled hems; plain smooth brown slip-on boots with NO laces",
+    "hair": "golden-blond hair as a few big chunky solid clumps, NO thin strands, NO loose hairs",
+    "accessories": [
+      "one simple boxy brown satchel at the hip on ONE thick wide flat strap lying flat against the body, NO buckles"
+    ]
+  },
+  "palette": [
+    "#298e91",
+    "#f1ead8",
+    "#a4492f"
+  ],
+  "style": "hand-drawn storybook cartoon caricature, confident ink outlines, exaggerated proportions, warm painted shading",
+  "view": "side",
+  "confirmed": true,
+  "source": "examples/stretch.json(시드 6003 시트 승인)을 단순화. 사용자가 2026-12-23 굵은 끈, 접지 않은 소매, 단순한 옷깃으로 다시 만드는 데 동의. 나머지 단순화(단추·끈·자수 제거)는 같은 목적의 에이전트 판단."
+}

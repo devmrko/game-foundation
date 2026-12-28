@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "six-servants",
+  "name": "여섯 하인",
+  "engine": "godot",
+  "kind": "2d",
+  "screen": {
+    "design_height": 900,
+    "max_height": 1440
+  },
+  "sprite": {
+    "drawn_height": 140,
+    "frame_px": [256, 256],
+    "padding_px": 8,
+    "animations": {
+      "run": 4,
+      "run-up": 4
+    },
+    "max_mb": 1
+  },
+  "sources": {
+    "design_height": "project.godot viewport_height",
+    "drawn_height": "games/six_servants/content/game.json presentation.height",
+    "animations": "games/six_servants/art/*-run-v1.png, *-run-up-v1.png (4칸)",
+    "max_height, frame_px, padding_px, max_mb": "제안값, 게임에서 미확인"
+  }
+}

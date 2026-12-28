@@ -1,0 +1,14 @@
+{
+  "scope": "Spring Foundation release binary dependencies used by Studio",
+  "verified": "2026-11-27",
+  "artifacts": {
+    "foundation-core": {
+      "version": "0.2.0",
+      "sha256": "c942972f6a7fee28cb971448f51db27983c7054adafd01ecadd49d4cc7aeddf3"
+    },
+    "foundation-starter": {
+      "version": "0.2.0",
+      "sha256": "497fe4ac7094fe11f0ffe55035548b46cd8d1c5a85712a525afc3fa98320b099"
+    }
+  }
+}

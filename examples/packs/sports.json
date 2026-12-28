@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "goal-practice",
+  "title": "스포츠 · 골 연습",
+  "module": "sports",
+  "presentation": {"theme": "meadow"},
+  "rules": {
+    "duration": 90,
+    "target_score": 3,
+    "kick_strength": 450
+  },
+  "start_scene": "field",
+  "player_character": "player",
+  "initial_flags": {
+    "complete": false
+  },
+  "flag_labels": {
+    "complete": "완료"
+  },
+  "characters": {
+    "player": {
+      "name": "플레이어",
+      "color": "#75d8c0",
+      "speed": 180
+    },
+    "guide": {
+      "name": "안내자",
+      "color": "#f6ce7e",
+      "speed": 80
+    }
+  },
+  "scenes": {
+    "field": {
+      "name": "스포츠 · 골 연습",
+      "color": "#17382f",
+      "spawn": [
+        160,
+        250
+      ],
+      "objective": "공 뒤에서 Space로 킥하세요. 90초 안에 오른쪽 골문으로 3골을 넣으세요.",
+      "objects": [
+        {
+          "id": "guide",
+          "behavior": "interact",
+          "character": "guide",
+          "dialogue": "intro",
+          "position": [
+            180,
+            100
+          ]
+        }
+      ],
+      "obstacles": []
+    }
+  },
+  "dialogues": {
+    "intro": {
+      "speaker": "guide",
+      "text": "공은 물리적으로 움직이며 벽과 부딪칩니다. 공 왼쪽에 서서 Space로 오른쪽 골문을 노려 주세요.",
+      "choices": [
+        {
+          "text": "시작할게요",
+          "actions": [
+            {
+              "type": "end_dialogue"
+            }
+          ],
+          "when": {}
+        }
+      ]
+    }
+  }
+}

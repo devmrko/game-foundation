@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "kind": "character",
+  "id": "guide",
+  "dimension": "2d",
+  "name": "안내자",
+  "style": "fantasy-adventure",
+  "units": "pixels",
+  "profile": "res://addons/game_foundation/presentation/resources/human_guide_look.tres",
+  "skin": "human_guide",
+  "required_animations": {
+    "idle": "idle_down",
+    "move": "run_down"
+  },
+  "source": {
+    "origin": "res://addons/game_foundation/art/guide/README.md",
+    "license": "Project generated asset; see source"
+  }
+}

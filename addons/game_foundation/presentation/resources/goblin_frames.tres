@@ -1,0 +1,55 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_idle_anim_f0.png" id="1_xuxn3"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_idle_anim_f1.png" id="2_if0hd"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_idle_anim_f2.png" id="3_glrch"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_idle_anim_f3.png" id="4_81qeg"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_run_anim_f0.png" id="5_1liyl"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_run_anim_f1.png" id="6_1nxy1"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_run_anim_f2.png" id="7_iii1y"]
+[ext_resource type="Texture2D" path="res://addons/game_foundation/art/dungeon/frames/goblin_run_anim_f3.png" id="8_06brp"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xuxn3")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xuxn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_if0hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_glrch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_81qeg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1liyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1nxy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iii1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_06brp")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "derby",
+  "name": "사계 마장 사람 캐릭터",
+  "engine": "unity",
+  "kind": "3d",
+  "screen": {
+    "max_height": 1440
+  },
+  "model": {
+    "height_m": 1.7,
+    "camera": {
+      "fov_deg": 50,
+      "nearest_m": 9.2
+    },
+    "skeleton": "humanoid",
+    "rest_pose": "apose",
+    "max_on_screen": 8,
+    "texture_px": 1024,
+    "lods": [
+      { "from_m": 0, "triangles": 8000 },
+      { "from_m": 17, "triangles": 3000 },
+      { "from_m": 30, "triangles": 1000 }
+    ],
+    "max_mb": 3
+  },
+  "sources": {
+    "fov_deg, nearest_m": "DerbyCamera.cs: 가로 화면 50도, 우승 장면 수평 9m·위 1.9m(약 9.2m)",
+    "from_m 17, 30": "DerbyCamera.cs 직선 주로 17m, 중계 30m",
+    "max_on_screen": "DerbyHorse.cs Silk 8색(말 8마리)",
+    "skeleton": "현재 Jockey.glb가 Mixamo 뼈 이름을 씀(뼈 41개, 1578면)",
+    "height_m, max_height, triangles, texture_px, max_mb": "제안값, 게임에서 미확인"
+  }
+}

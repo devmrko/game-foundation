@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "stout-mid",
+  "name": "저장하는 하인(3D 중간 버전)",
+  "kind": "person",
+  "summary_ko": "키가 작고 아주 뚱뚱함. 어깨보다 넓은 공 모양 배가 바지 위로 늘어지고 다리는 짧고 굵음. 굵은 덩어리의 부스스한 갈색 곱슬머리와 넓은 구레나룻, 두 겹 턱, 크고 붉은 주먹코, 윗니가 보이는 큰 웃음. 빨간 목수건, 금색 테두리와 큰 단추, 굵은 붉은 잎 자수가 있는 겨자색 조끼, 소매를 팔꿈치까지 걷은 크림색 셔츠, 무릎까지 오는 남색 바지, 흰 양말, 큰 금색 버클의 갈색 신발.",
+  "look": {
+    "body": "short and hugely obese jolly man, only three and a half heads tall, body shaped like a giant egg, one gigantic round ball belly much wider than the shoulders that bulges far forward and hangs down over the waistband, very short thick stubby legs, fat bare forearms with chubby hands, no visible neck, big fat double chin and puffy cheeks, huge round bulbous red nose, very wide open laughing grin showing one clean row of upper teeth, rosy cheeks, thick raised dark eyebrows, large round white eyes with big black pupils",
+    "outfit": "mustard-yellow waistcoat hanging open on both sides of the belly, with a thick gold trim along every edge, three very large round dark-brown buttons on one side and one bold simple dark-red leaf-branch embroidery on each front panel, plain cream shirt stretched over the whole belly with thick rolled-up sleeves ending at the elbows, big red neckerchief with a chunky knot, navy-blue knee breeches ending in a thick cuff just below the knee, thick white knee stockings, chunky brown leather shoes with one large square gold buckle each",
+    "hair": "wild bushy warm chestnut-brown curly hair in big thick chunky curls sticking out to the sides, with wide bushy sideburns",
+    "accessories": []
+  },
+  "palette": [
+    "#d39a1e",
+    "#f3dfb4",
+    "#34415e",
+    "#b5332c"
+  ],
+  "style": "hand-drawn storybook cartoon caricature, confident ink outlines, exaggerated proportions, warm painted shading",
+  "parts": {
+    "vest": {
+      "trunk": true,
+      "colour": [226, 140, 32],
+      "where": [
+        {
+          "y": [0.35, 0.78],
+          "x": [0, 0.21]
+        }
+      ]
+    },
+    "trim": {
+      "trunk": true,
+      "colour": [228, 160, 48],
+      "where": [
+        {
+          "y": [0.34, 0.77],
+          "x": [0, 0.21]
+        },
+        {
+          "y": [0.04, 0.14],
+          "x": [0, 0.18]
+        }
+      ]
+    },
+    "leaf": {
+      "trunk": true,
+      "colour": [125, 21, 13],
+      "where": [
+        {
+          "y": [0.38, 0.6],
+          "x": [0.1, 0.21],
+          "z": [-0.02, 9]
+        }
+      ]
+    },
+    "buttons": {
+      "trunk": true,
+      "colour": [85, 40, 20],
+      "where": [
+        {
+          "y": [0.38, 0.7],
+          "x": [0.04, 0.16],
+          "z": [0.04, 9]
+        }
+      ]
+    },
+    "shirt": {
+      "colour": [245, 223, 197],
+      "where": [
+        {
+          "y": [0.43, 0.78],
+          "x": [0, 0.29]
+        },
+        {
+          "y": [0.07, 0.23],
+          "x": [0, 0.17]
+        }
+      ]
+    },
+    "scarf": {
+      "trunk": true,
+      "colour": [185, 41, 34],
+      "where": [
+        {
+          "y": [0.62, 0.83],
+          "x": [0, 0.13]
+        }
+      ]
+    },
+    "trousers": {
+      "colour": [33, 54, 80],
+      "where": [
+        {
+          "y": [0.17, 0.47],
+          "x": [0, 0.18]
+        }
+      ]
+    },
+    "hair": {
+      "colour": [120, 58, 32],
+      "where": [
+        {
+          "y": [0.79, 1]
+        }
+      ]
+    },
+    "skin": {
+      "colour": [234, 168, 138],
+      "where": [
+        {
+          "y": [0.33, 0.6],
+          "x": [0.17, 9]
+        },
+        {
+          "y": [0.75, 1],
+          "x": [0, 0.15]
+        }
+      ]
+    },
+    "boots": {
+      "colour": [95, 45, 28],
+      "where": [
+        {
+          "y": [0, 0.15],
+          "x": [0, 0.18]
+        }
+      ]
+    }
+  },
+  "exaggerate": {
+    "belly": 1.45
+  },
+  "signature": {
+    "move": "inflate",
+    "amount": 1
+  },
+  "view": "side",
+  "confirmed": true,
+  "source": "games/six_servants/art/servants-v1.png 두 번째(승인 자산)를 보고 씀. 첫 버전은 장식과 표정을 너무 빼서 사용자가 \"너무 없어 보이네\"라고 했다(2026-12-23). 큰 장식 몇 개와 원화의 체형, 웃음을 되살림. 시트 선택은 에이전트.",
+  "detail": 0.8,
+  "arms_out": 22
+}

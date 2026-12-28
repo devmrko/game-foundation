@@ -1,0 +1,12 @@
+DungeonTileset II v1.7
+Creator: 0x72 / Robert
+Official source: https://0x72.itch.io/dungeontileset-ii
+Asset license: Creative Commons Zero v1.0 Universal (CC0-1.0)
+License reference: https://creativecommons.org/publicdomain/zero/1.0/
+
+The creator's official asset page designates the tileset as CC0 and permits
+use without required credit. This notice records that declaration; the
+separately supplied README describes the original atlas layout.
+
+Acquired from a public mirror. The exact mirror revision and file hashes
+are recorded in ../assets.lock.json. No third-party extension pack was added.

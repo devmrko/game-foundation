@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://addons/game_foundation/creation/world_3d.gd" id="Builder"]
+[sub_resource type="StandardMaterial3D" id="Grass"]
+albedo_color = Color(0.21, 0.4, 0.29, 1)
+roughness = 1.0
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Grass")
+size = Vector3(24, 0.6, 18)
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(24, 0.6, 18)
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.64, 0.78, 0.81, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.9, 0.86, 1)
+ambient_light_energy = 0.45
+[node name="World3D" type="Node3D"]
+script = ExtResource("Builder")
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_energy = 0.8
+shadow_enabled = true
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.3, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 12, 14)
+rotation_degrees = Vector3(-40.6, 0, 0)
+projection = 1
+size = 15
+far = 100
+current = true
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(-3, 0.02, 1)
+[node name="GuideSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.02, 0)
+[node name="Exit" type="Marker3D" parent="."]
+position = Vector3(8, 0, 0)

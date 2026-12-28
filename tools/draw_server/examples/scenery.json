@@ -1,0 +1,8 @@
+{
+  "kind": "scenery",
+  "style": "hand-painted storybook fairy-tale game art, crisp autumn light, soft clean brown outlines, gentle shading, simple readable shapes",
+  "items": [
+    {"id": "pumpkin", "kind": "prop", "size": 256, "seed": 11, "look": "one round orange pumpkin with a curly green stem"},
+    {"id": "leaves", "kind": "tile", "size": 256, "seed": 12, "look": "short autumn lawn with a few evenly scattered small orange leaves, very low contrast"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "created_on": "2026-11-25",
+  "provenance": "Generated with imagegen from a user-approved original concept",
+  "approved_concept": "idle-source.png",
+  "walking": "walk-source.png",
+  "grid": {
+    "idle": [
+      4,
+      1
+    ],
+    "walk": [
+      4,
+      4
+    ],
+    "kick": [
+      3,
+      4
+    ]
+  },
+  "direction_order": [
+    "down",
+    "left",
+    "up",
+    "right"
+  ],
+  "generator": "scripts/build-hero-art.gd",
+  "files": {
+    "idle-source.png": "18efbeebed9bd6f46f02c462b12597dcd04af80a7df3e02ab93c80f089c88465",
+    "walk-source.png": "cc935cc3b58e6da1454c099c27c21ccce0cab3679c275085df0f5b0d77d45282",
+    "kick-source.png": "cdf7ec1421c3adc04b329c8af8a6a3aeddc20d3851de63742e9b18aa3f1039e7"
+  },
+  "kicking": "kick-source.png"
+}

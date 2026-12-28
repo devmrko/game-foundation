@@ -1,0 +1,150 @@
+{
+ "kind": "character3d",
+ "profile": "derby",
+ "seed": 6003,
+ "count": 1,
+ "definition": {
+  "schema_version": 1,
+  "id": "stretch-mid",
+  "name": "늘어나는 하인(3D 몸, 가방 없음)",
+  "kind": "person",
+  "summary_ko": "stretch와 같은 사람의 3D용 몸. 굵은 덩어리로 헝클어진 금발, 길고 뾰족한 코, 활짝 웃는 얼굴. 앞을 연 청록 재킷(긴소매, 접지 않음, 자수 없음), 아이보리 셔츠, 적갈색 바지(접지 않음), 끈 없는 갈색 부츠. 가방은 따로 만들므로 없음.",
+  "look": {
+   "body": "very tall and thin adult man with long skinny legs and arms, long pointed nose, big cheerful grin, expressive eyebrows, large round eyes with big black pupils",
+   "outfit": "fitted plain teal jacket worn open, with long smooth sleeves down to the wrists and simple thick lapels, open-collar ivory shirt, rust-orange trousers with straight plain hems over the boots, chunky smooth brown leather boots without laces",
+   "hair": "messy wavy golden-blond hair in big thick chunky locks",
+   "accessories": []
+  },
+  "palette": [
+   "#298e91",
+   "#f1ead8",
+   "#a4492f"
+  ],
+  "style": "hand-drawn storybook cartoon caricature, confident ink outlines, exaggerated proportions, warm painted shading",
+  "parts": {
+   "jacket": {
+    "colour": [
+     57,
+     140,
+     137
+    ],
+    "where": [
+     {
+      "y": [
+       0.4,
+       0.83
+      ],
+      "x": [
+       0,
+       0.294
+      ]
+     }
+    ]
+   },
+   "shirt": {
+    "colour": [
+     241,
+     222,
+     201
+    ],
+    "where": [
+     {
+      "y": [
+       0.55,
+       0.82
+      ],
+      "x": [
+       0,
+       0.076
+      ],
+      "z": [
+       -0.076,
+       9
+      ]
+     }
+    ]
+   },
+   "trousers": {
+    "colour": [
+     156,
+     50,
+     25
+    ],
+    "where": [
+     {
+      "y": [
+       0.04,
+       0.612
+      ],
+      "x": [
+       0,
+       0.162
+      ]
+     }
+    ]
+   },
+   "hair": {
+    "colour": [
+     202,
+     133,
+     62
+    ],
+    "where": [
+     {
+      "y": [
+       0.77,
+       1
+      ]
+     }
+    ]
+   },
+   "skin": {
+    "colour": [
+     230,
+     156,
+     130
+    ],
+    "where": [
+     {
+      "x": [
+       0.218,
+       9
+      ]
+     },
+     {
+      "y": [
+       0.734,
+       1
+      ],
+      "x": [
+       0,
+       0.076
+      ]
+     }
+    ]
+   },
+   "boots": {
+    "colour": [
+     111,
+     50,
+     35
+    ],
+    "where": [
+     {
+      "y": [
+       0,
+       0.116
+      ]
+     }
+    ]
+   }
+  },
+  "signature": {
+   "move": "stretch",
+   "amount": 1
+  },
+  "view": "side",
+  "confirmed": true,
+  "source": "examples/stretch.json(시드 6003 시트 승인)에서 접은 소매·자수·신발 끈·가방만 뺌. 사용자가 2026-12-23 이 구성에 동의(\"그러자고\")."
+ }
+}

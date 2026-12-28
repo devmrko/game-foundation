@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "kit": "item-pickup-contract",
+  "defaults": {
+    "box_open_seconds": 0.65,
+    "box_respawn_seconds": 6.0,
+    "tie_epsilon": 0.0001,
+    "item_polarities": {
+      "sleep": "debuff",
+      "shrink": "debuff",
+      "boost": "buff",
+      "shield": "buff"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "normal_pickup_and_open",
+      "description": "Empty slot contacts ready box -> pickup_accepted -> hidden pending loot -> advance reveals item via pickup_opened",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": ["shield"], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "expected_revision": 0,
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-1", "in_range": true, "contact_fraction": 0.25 },
+          "expect": {
+            "error": "",
+            "revision": 1,
+            "events": [
+              { "type": "pickup_accepted", "player_id": "black", "target_id": "box-1", "request_id": "req-1" }
+            ],
+            "view_black": {
+              "item": "",
+              "opening_gt": 0.0,
+              "has_pending_item": false,
+              "box_1_ready_gt": 0.0,
+              "box_1_has_loot": false
+            }
+          }
+        },
+        {
+          "op": "advance",
+          "seconds": 0.7,
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_opened", "player_id": "black", "item_id": "boost" }
+            ],
+            "view_black": {
+              "item": "boost",
+              "opening_eq": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject_slot_occupied",
+      "description": "Player holding an item is rejected with slot_occupied and box remains available",
+      "players": [
+        { "id": "black", "item": "sleep", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": ["shield"], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-full", "in_range": true, "contact_fraction": 0.1 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_rejected", "player_id": "black", "target_id": "box-1", "request_id": "req-full", "reason": "slot_occupied" }
+            ],
+            "view_black": {
+              "item": "sleep",
+              "opening_eq": 0.0,
+              "box_1_ready_eq": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject_opening_in_progress",
+      "description": "Player already opening a box cannot start opening a second box",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": ["shield"], "ready_in": 0.0 },
+        { "id": "box-2", "loot": "sleep", "respawn_queue": ["shrink"], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-open-1", "in_range": true, "contact_fraction": 0.2 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_accepted", "player_id": "black", "target_id": "box-1", "request_id": "req-open-1" }
+            ]
+          }
+        },
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-2", "request_id": "req-open-2", "in_range": true, "contact_fraction": 0.3 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_rejected", "player_id": "black", "target_id": "box-2", "request_id": "req-open-2", "reason": "opening_in_progress" }
+            ],
+            "view_black": {
+              "box_2_ready_eq": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject_box_respawning_then_respawn",
+      "description": "Respawning box rejects pickup until cooldown finishes and draws next loot",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "sleep", "respawn_queue": ["shield"], "ready_in": 0.8 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-wait", "in_range": true, "contact_fraction": 0.2 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_rejected", "player_id": "black", "target_id": "box-1", "request_id": "req-wait", "reason": "box_respawning" }
+            ]
+          }
+        },
+        {
+          "op": "advance",
+          "seconds": 0.9,
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_respawned", "target_id": "box-1" }
+            ]
+          }
+        },
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-after-respawn", "in_range": true, "contact_fraction": 0.2 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_accepted", "player_id": "black", "target_id": "box-1", "request_id": "req-after-respawn" }
+            ]
+          }
+        },
+        {
+          "op": "advance",
+          "seconds": 0.7,
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_opened", "player_id": "black", "item_id": "shield" }
+            ],
+            "view_black": {
+              "item": "shield"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject_out_of_range",
+      "description": "Out-of-range contact is rejected without mutating box or player",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": [], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-far", "in_range": false, "contact_fraction": 0.5 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_rejected", "player_id": "black", "target_id": "box-1", "request_id": "req-far", "reason": "out_of_range" }
+            ],
+            "view_black": {
+              "item": "",
+              "opening_eq": 0.0,
+              "box_1_ready_eq": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_tick_earlier_contact_wins_without_seat_bias",
+      "description": "When white contacts earlier than black in the same tick, white wins even though black is listed first",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 },
+        { "id": "white", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": ["sleep"], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "authority",
+          "command": {
+            "type": "pickup_batch_request",
+            "target_id": "box-1",
+            "contacts": [
+              { "player_id": "black", "request_id": "req-b", "in_range": true, "contact_fraction": 0.55 },
+              { "player_id": "white", "request_id": "req-w", "in_range": true, "contact_fraction": 0.20 }
+            ]
+          },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_accepted", "player_id": "white", "target_id": "box-1", "request_id": "req-w" },
+              { "type": "pickup_rejected", "player_id": "black", "target_id": "box-1", "request_id": "req-b", "reason": "box_respawning" }
+            ],
+            "view_white": { "opening_gt": 0.0 },
+            "view_black": { "opening_eq": 0.0 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_tick_exact_tie_awards_both",
+      "description": "Exact simultaneous contact within tie_epsilon awards identical box content to both players",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 },
+        { "id": "white", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "shrink", "respawn_queue": ["boost"], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "authority",
+          "command": {
+            "type": "pickup_batch_request",
+            "target_id": "box-1",
+            "contacts": [
+              { "player_id": "black", "request_id": "req-tie-b", "in_range": true, "contact_fraction": 0.40 },
+              { "player_id": "white", "request_id": "req-tie-w", "in_range": true, "contact_fraction": 0.40005 }
+            ]
+          },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_accepted", "player_id": "black", "target_id": "box-1", "request_id": "req-tie-b" },
+              { "type": "pickup_accepted", "player_id": "white", "target_id": "box-1", "request_id": "req-tie-w" }
+            ]
+          }
+        },
+        {
+          "op": "advance",
+          "seconds": 0.7,
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_opened", "player_id": "black", "item_id": "shrink" },
+              { "type": "pickup_opened", "player_id": "white", "item_id": "shrink" }
+            ],
+            "view_black": { "item": "shrink" },
+            "view_white": { "item": "shrink" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate_request_is_idempotent",
+      "description": "Replaying the same request_id after consuming the first item does not consume a second box",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": ["shield"], "ready_in": 0.0 },
+        { "id": "box-2", "loot": "sleep", "respawn_queue": [], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-once", "in_range": true, "contact_fraction": 0.1 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_accepted", "player_id": "black", "target_id": "box-1", "request_id": "req-once" }
+            ]
+          }
+        },
+        {
+          "op": "advance",
+          "seconds": 0.7,
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_opened", "player_id": "black", "item_id": "boost" }
+            ]
+          }
+        },
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "consume_item", "request_id": "req-use-1" },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "item_consumed", "player_id": "black", "item_id": "boost" }
+            ]
+          }
+        },
+        {
+          "op": "dispatch",
+          "player": "black",
+          "command": { "type": "pickup_request", "target_id": "box-2", "request_id": "req-once", "in_range": true, "contact_fraction": 0.1 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_rejected", "player_id": "black", "target_id": "box-2", "request_id": "req-once", "reason": "duplicate_request" }
+            ],
+            "view_black": {
+              "item": "",
+              "opening_eq": 0.0,
+              "box_2_ready_eq": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stale_revision_rejected_atomically",
+      "description": "Stale expected_revision is rejected by GameSession without mutating state",
+      "players": [
+        { "id": "black", "can_sense_pickups": false, "sense_range": 0 }
+      ],
+      "boxes": [
+        { "id": "box-1", "loot": "boost", "respawn_queue": [], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "dispatch",
+          "player": "black",
+          "expected_revision": 99,
+          "command": { "type": "pickup_request", "target_id": "box-1", "request_id": "req-stale", "in_range": true, "contact_fraction": 0.1 },
+          "expect": {
+            "error_code": "stale_revision",
+            "revision": 0,
+            "events": [],
+            "view_black": {
+              "item": "",
+              "opening_eq": 0.0,
+              "box_1_ready_eq": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "viewer_redaction_and_listener_sense",
+      "description": "Listener within sense_range sees preview_polarity without private loot; ordinary viewer sees neither; consumed box hides preview",
+      "players": [
+        { "id": "listener", "x": 450.0, "can_sense_pickups": true, "sense_range": 440.0 },
+        { "id": "stretch", "x": 450.0, "can_sense_pickups": false, "sense_range": 0.0 }
+      ],
+      "boxes": [
+        { "id": "box-near", "x": 650.0, "loot": "boost", "respawn_queue": [], "ready_in": 0.0 },
+        { "id": "box-far", "x": 1400.0, "loot": "sleep", "respawn_queue": [], "ready_in": 0.0 }
+      ],
+      "steps": [
+        {
+          "op": "inspect",
+          "expect": {
+            "view_listener": {
+              "box_near_preview_polarity": "buff",
+              "box_near_has_loot": false,
+              "box_far_has_preview_polarity": false
+            },
+            "view_stretch": {
+              "box_near_has_preview_polarity": false,
+              "box_near_has_loot": false
+            }
+          }
+        },
+        {
+          "op": "dispatch",
+          "player": "listener",
+          "command": { "type": "pickup_request", "target_id": "box-near", "request_id": "req-sense", "in_range": true, "contact_fraction": 0.1 },
+          "expect": {
+            "error": "",
+            "events": [
+              { "type": "pickup_accepted", "player_id": "listener", "target_id": "box-near", "request_id": "req-sense" }
+            ],
+            "view_listener": {
+              "box_near_has_preview_polarity": false,
+              "has_pending_item": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
