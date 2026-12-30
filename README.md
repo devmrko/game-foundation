@@ -105,6 +105,7 @@ python3 scripts/package-addon.py  # 공통 SDK 패키지 생성
 - [구성과 재사용 안내](docs/structure.md): 처음 보는 분용 지도
 - [게임 만들기 흐름](docs/game-process.md): 단계별로 공통이 해 주는 것, 게임이 직접 할 것, 공통에 더 필요한 것
 - [게임을 만든 기술과 도구](docs/tech-and-tools.md): 툴박스에서 가져와 적용한 것, ComfyUI로 그림·3D·음악을 만든 방법, 친구 방의 통신 방식
+- [배우는 게임, 카드·보드게임을 만드는 방법](docs/learning-games.md): 초보자에게 가르치는 순서, 추천이 맞는지 확인하는 법, 화면 검사, 웹에 올리는 순서
 - [개발 절차](addons/game_foundation/DEVELOPMENT.md): 재사용 구성과 변경·검증 순서
 - [콘텐츠 바꾸기와 장르 확장](docs/how-to.md), [그래픽 자산 연결](docs/graphics.md)
 - [제작 틀 안내](addons/game_foundation/creation/README.md), [제작 원칙](addons/game_foundation/CREATION_GUIDE.md), [음악 제작 안내](addons/game_foundation/MUSIC_GUIDE.md)
