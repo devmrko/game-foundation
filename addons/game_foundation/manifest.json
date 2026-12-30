@@ -1,6 +1,6 @@
 {
   "name": "game-foundation",
-  "version": "0.8.0-alpha.1",
+  "version": "0.8.0-alpha.2",
   "engine": "Godot 4.7.2",
   "content_schema": 1,
   "save_schema": 1,

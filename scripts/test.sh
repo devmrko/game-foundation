@@ -13,5 +13,6 @@ run_engine_check --headless --script res://tests/run_screen_scroll.gd
 run_engine_check --headless --script res://tests/run_tooltip_readability.gd
 run_engine_check --headless --script res://tests/run_inspection_ui.gd
 run_engine_check --headless --script res://tests/run_touch_controls.gd
+node --test "$project_dir"/rules/playing_cards/*.test.mjs
 python3 -m unittest discover -s "$project_dir/tests" -p 'test_*.py'
 

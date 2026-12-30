@@ -14,6 +14,8 @@
 | 확인 도구 | `experiments/unity_core/tools`, `scripts` | 웹 화면 자동 캡처, 품질 검사 |
 | 제작 도구 Studio | `studio` | 캐릭터·배경 이미지 버전 관리와 2D 모험 적용(웹, 알파) |
 | 제작 도구 | `tools` | ComfyUI로 인물·배경 그림, 3D 모델, 음악을 만드는 스크립트 |
+| 웹 게임 도구 | `tools/web`, `scripts/godot_web.py` | 빌드한 게임 열기·눌러 보기·올리기·공개 파일 비교, Godot 웹 빌드 |
+| 카드 규칙 | `rules/playing_cards` | 족보, 확률, 여러 명 홀덤 규칙(JavaScript) |
 
 이 저장소에는 여러 게임이 함께 쓰는 코드와 도구만 있습니다. 게임은 각각 다른 저장소에 있고, 이 저장소를 버전 고정으로 연결해 씁니다([연결 방법](docs/structure.md#게임-저장소에서-연결하기)).
 
@@ -21,7 +23,8 @@
 |---|---|---|
 | 사계 마장 | Unity 6 WebGL | 3D 경마 관전·예측, 친구 방. [casualaigame.online/derby](https://casualaigame.online/derby/) |
 | 여섯 하인 | Unity 6 WebGL, Godot | 인물 능력·아이템 2D 달리기, 2인 온라인 |
-| 한수씩 체스 | Godot Web | 초보자용 체스 연습 |
+| 한수씩 체스 | Godot Web | 초보자용 체스 연습. [casualaigame.online/chess](https://casualaigame.online/chess/) |
+| 텍사스 홀덤 | Godot Web | 족보·확률·블러핑 연습, 1:1과 4명 테이블. [casualaigame.online/holdem](https://casualaigame.online/holdem/) |
 
 ## 바로 써 보기
 
@@ -82,7 +85,7 @@ Java·Node와 Web 내보내기 준비가 추가로 필요합니다. [Studio 시�
 - 단계는 **알파**입니다.
 - 온라인은 친구 방까지입니다. 계정 인증·공개 매칭·랭킹은 없습니다.
 - Studio의 이미지 생성·수정 연결은 실제 API 계정 연결 검증을 마치지 않았습니다. 3D 생성·자연어 이야기 생성은 없습니다.
-- 자동차 레이싱, RTS, 홀덤, 완성형 농구 키트는 없습니다.
+- 자동차 레이싱, RTS, 완성형 농구 키트는 없습니다. 홀덤은 규칙만 있고(`rules/playing_cards`) 화면은 없습니다.
 - 실제 확인 범위는 [검증 기록](docs/validation.md)에 있습니다.
 
 ## 검사
@@ -105,7 +108,8 @@ python3 scripts/package-addon.py  # 공통 SDK 패키지 생성
 - [구성과 재사용 안내](docs/structure.md): 처음 보는 분용 지도
 - [게임 만들기 흐름](docs/game-process.md): 단계별로 공통이 해 주는 것, 게임이 직접 할 것, 공통에 더 필요한 것
 - [게임을 만든 기술과 도구](docs/tech-and-tools.md): 툴박스에서 가져와 적용한 것, ComfyUI로 그림·3D·음악을 만든 방법, 친구 방의 통신 방식
-- [배우는 게임, 카드·보드게임을 만드는 방법](docs/learning-games.md): 초보자에게 가르치는 순서, 추천이 맞는지 확인하는 법, 화면 검사, 웹에 올리는 순서
+- [배우는 게임, 카드·보드게임을 만드는 방법](docs/learning-games.md): 초보자에게 가르치는 순서, 추천이 맞는지 확인하는 법, 화면 검사, 초등학생 눈높이 테스트, 웹에 올리는 순서
+- [앞서거니 뒤서거니 하는 경주를 만드는 방법](docs/race-games.md): 선두가 바뀌는 횟수 재기, 뒤진 쪽이 따라가는 규칙, 코스를 바꿀 때 친구 방
 - [개발 절차](addons/game_foundation/DEVELOPMENT.md): 재사용 구성과 변경·검증 순서
 - [콘텐츠 바꾸기와 장르 확장](docs/how-to.md), [그래픽 자산 연결](docs/graphics.md)
 - [제작 틀 안내](addons/game_foundation/creation/README.md), [제작 원칙](addons/game_foundation/CREATION_GUIDE.md), [음악 제작 안내](addons/game_foundation/MUSIC_GUIDE.md)

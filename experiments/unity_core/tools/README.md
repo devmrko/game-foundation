@@ -1,5 +1,7 @@
 # 공통 확인 도구
 
+빌드한 폴더 열기, 켜 둔 브라우저에서 나눠 눌러 보기, 배포와 비교는 [웹 게임 도구](../../../tools/web/README.md)에 있습니다.
+
 > 사계 마장, 여섯 하인, 한수씩 체스의 코드와 그림은 각각 다른 저장소에 있습니다. 아래의 `HorseRace`, `SixServants`, `games/...` 경로는 그 저장소의 것입니다.
 
 여러 게임에서 쓰는 자동 확인 도구입니다. 게임 쪽 연결은 공통 패키지(`com.devmrko.game-foundation`)의 `GameFoundation.Unity.CaptureProbe`를 씁니다.
@@ -43,4 +45,4 @@ node experiments/unity_core/tools/web-capture/cdp-play.mjs <주소> <출력폴�
 
 ## 밸런스 측정
 
-게임 규칙이 있는 저장소에 둡니다. 사계 마장은 `tools/raceaudit`, 여섯 하인은 `tools/summer-balance`입니다.
+게임 규칙이 있는 저장소에 둡니다. 사계 마장은 `tools/raceaudit`, 여섯 하인은 `tools/summer-balance`입니다. 선두가 바뀐 횟수는 공통 `LeadTracker`로 셉니다([재는 방법](../../../docs/race-games.md)).

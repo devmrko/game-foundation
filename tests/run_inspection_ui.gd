@@ -45,5 +45,11 @@ func run() -> void:
   detail.configure("상태 제목","긴 설명 본문",tone)
   var fill: Color = detail.get_theme_stylebox("panel").bg_color
   check(contrast(fill,detail.heading.get_theme_color("font_color")) >= 4.5 and contrast(fill,detail.body_label.get_theme_color("font_color")) >= 4.5,"title and body contrast in "+tone)
+ var passage := Label.new(); page.add_child(passage); passage.text = "설명이 길면 글자를 조금 줄여서 한눈에 보이게 합니다. ".repeat(6)
+ var room := Vector2(300,200); var chosen := GFTextFit.fit(passage,room,24)
+ var tall := func(points: int) -> float: return passage.get_theme_font("font").get_multiline_string_size(passage.text,HORIZONTAL_ALIGNMENT_LEFT,room.x-2,points).y
+ check(chosen > 13 and chosen < 24 and tall.call(chosen) <= room.y+1 and passage.get_theme_font_size("font_size") == chosen,"a long text takes the largest letters that fit: "+str(chosen))
+ passage.text = "짧은 글"; check(GFTextFit.fit(passage,room,24) == 24,"a short text returns to the wanted size")
+ passage.text = "아주 긴 설명입니다. ".repeat(200); check(GFTextFit.fit(passage,room,24) == 13,"letters never get smaller than the readable size")
  overlay.clear(); check(not overlay.visible and overlay.polygon.is_empty(),"clear removes a stale selection")
  print("INSPECTION UI FAILURES: ",failures); quit(1 if failures else 0)

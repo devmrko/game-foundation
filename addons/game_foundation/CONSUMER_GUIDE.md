@@ -24,7 +24,7 @@ Game Foundation은 Godot 개발자가 실행·입력·화면·콘텐츠·규칙�
 검토한 ZIP은 원본 생성기의 `--foundation-archive`와 `--foundation-sha256`으로 지정합니다. 기존 게임에서 공통 버전만 갱신하려면 설치한 도구를 사용합니다.
 
 ```sh
-python3 addons/game_foundation/install_dependency.py --archive /path/to/reviewed.zip --sha256 "$FOUNDATION_SHA256" --version 0.8.0-alpha.1 --project . --update
+python3 addons/game_foundation/install_dependency.py --archive /path/to/reviewed.zip --sha256 "$FOUNDATION_SHA256" --version 0.8.0-alpha.2 --project . --update
 ```
 
 FOUNDATION_SHA256에는 신뢰하는 배포 경로로 확인한 해시를 넣습니다. 변경된 공통 파일이 있으면 갱신을 거부하며, 게임 소유 콘텐츠는 덮어쓰지 않습니다. 버전을 올릴 때는 게임의 동작 호환성을 별도로 확인합니다.

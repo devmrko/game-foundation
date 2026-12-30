@@ -19,20 +19,22 @@ addons/game_foundation/        Godot 공통 SDK
   network/                     방 서버·방 서비스(방 만들기, 자리, 재접속, 채팅)
   modules/                     장르 모듈(아케이드, 액션, RPG, 시뮬레이션, 스포츠)
   characters/  ui/  three_d/   캐릭터 설정, 화면 부품, 3D 보조
+rules/playing_cards/           카드·족보·확률·여러 명 홀덤 규칙(JavaScript)
 experiments/unity_core/        Unity·C# 공통
   packages/com.devmrko.game-foundation/
     Runtime/Core/              엔진 없는 C# 규칙(Unity·서버 공용)
       GameContract.cs          게임 실행 계약
-      Network/                 방 규칙 계약(IRoomGame), 방 클라이언트
+      Network/                 방 규칙 계약(IRoomGame), 방 클라이언트(이름 있는 방, 이름 없는 2인 방)
       View/                    끌어서 고르기, 이름표 겹침 정리
-      Arcade/ Pickup/          구간 효과·순위 보정·아이템 획득
+      Arcade/ Pickup/          구간 효과·순위 보정·뒤쫓기·선두 교체 세기·아이템 획득
     Runtime/Unity/             Unity 화면 부품(UI, 캡처 연결, 2D 렌더)
   server/                      .NET 방 서버 틀
   tests/                       엔진 없이 도는 공통 검사(dotnet run)
   tools/                       웹 화면 자동 캡처
 tools/                         인물·배경 그림, 3D, 음악 생성(엔진 무관)
+  web/                         웹 게임 열기·눌러 보기·올리기·비교(엔진 무관)
 studio/                        웹 제작 도구(Java + React)
-scripts/  docs/                생성·검사 스크립트, 설계·검증 문서
+scripts/  docs/                생성·검사·Godot 웹 빌드 스크립트, 설계·검증 문서
 ```
 
 ## 구성 요소별 재사용 방법
@@ -61,7 +63,7 @@ game.dispatch("black", {"type": "place", "x": 7, "y": 7})
 - **하는 일:** 방을 만들고, 코드로 들어가고, 모두에게 같은 상태를 보냅니다. 서버가 규칙을 실행해 판정합니다.
 - **위치:**
   - Godot: `addons/game_foundation/network/`
-  - C#: `Runtime/Core/Network/IRoomGame.cs`(규칙 계약), `NamedRoomClient.cs`(클라이언트), `experiments/unity_core/server/`(.NET 서버)
+  - C#: `Runtime/Core/Network/IRoomGame.cs`(규칙 계약), `NamedRoomClient.cs`(이름을 쓰는 방의 클라이언트), `GuestRoomClient.cs`(이름 없는 2인 방, 재접속), `experiments/unity_core/server/`(.NET 서버)
 - **쓰는 법:** 새 게임은 `IRoomGame`을 구현한 규칙 클래스 하나만 만들면 됩니다. 방 관리와 접속은 공통 서버가 맡습니다.
 - 자세히: [방 서버 안내](../experiments/unity_core/server/README.md)
 
@@ -95,6 +97,7 @@ game.dispatch("black", {"type": "place", "x": 7, "y": 7})
 | `CaptureProbe` | 자동 플레이 캡처 연결 |
 | `PointerInput` | 손가락이나 마우스가 버튼 위인지 확인 |
 | `JsonRoomTransport` | 방 서버와 웹소켓 통신 |
+| `SecondViewCamera` | 화면 밖으로 나간 것(1등 등)을 작은 창에 그리기 |
 
 - **위치:** `Runtime/Unity/`
 - **쓰는 법:** 패키지를 연결하면 `using GameFoundation.Unity;`로 바로 씁니다.
@@ -106,6 +109,7 @@ game.dispatch("black", {"type": "place", "x": 7, "y": 7})
   - 휴대폰 화면 흉내와 실제 터치 끌기도 됩니다.
   - 게임 쪽에서는 `CaptureProbe.Shot(...)`만 부르면 됩니다.
 - 자세히: [공통 도구 안내](../experiments/unity_core/tools/README.md)
+- **웹 게임 도구**(`tools/web`): 빌드한 폴더 열기, 브라우저를 켜 둔 채 눌러 보기, 폴더 바꾸기, 공개 파일 비교. Unity와 Godot 모두에 씁니다. [안내](../tools/web/README.md)
 
 ### 6. Godot 장르 모듈과 새 게임 만들기
 
@@ -120,6 +124,13 @@ python3 scripts/new-game.py --template arcade --id my-game --title '나의 게�
 - 공통 SDK(`addons/game_foundation/`)는 원본에서 고친 뒤 다시 설치합니다.
 - 자세히: [소비 프로젝트 안내](../addons/game_foundation/CONSUMER_GUIDE.md)
 
+이미 있는 Godot 게임 저장소는 `python foundation/scripts/install-sdk.py <Godot 폴더>`로 SDK를 복사하고, 웹 빌드는 `foundation/scripts/godot_web.py`의 `build()`를 부릅니다. 글꼴 줄이기, 이용 조건 페이지, 압축, 파일 해시까지 합니다.
+
+### 7. 카드 규칙과 만드는 방법
+
+- `rules/playing_cards`: 족보, 확률, 여러 명 홀덤 규칙. [안내](../rules/playing_cards/README.md)
+- 방법 문서: [배우는 게임, 카드·보드게임](learning-games.md), [앞서거니 뒤서거니 하는 경주](race-games.md)
+
 ## 게임 저장소에서 연결하기
 
 게임마다 저장소를 따로 만들고, 이 저장소를 `foundation/` 폴더에 git 서브모듈로 넣습니다. 서브모듈은 정해진 커밋을 가리키므로, 공통 코드가 바뀌어도 게임이 직접 올리기 전에는 달라지지 않습니다.
@@ -132,7 +143,7 @@ git submodule add https://github.com/devmrko/game-foundation.git foundation
 |---|---|
 | Unity | `Packages/manifest.json`에 `"com.devmrko.game-foundation": "file:../foundation/experiments/unity_core/packages/com.devmrko.game-foundation"` |
 | .NET 규칙·서버 | `foundation/experiments/unity_core/src/GameFoundation.Core`와 `server/GameFoundation.Rooms`의 프로젝트 파일을 참조 |
-| Godot | `foundation/addons/game_foundation`을 게임의 `addons/`로 복사 |
+| Godot | `python foundation/scripts/install-sdk.py <Godot 폴더>`로 게임의 `addons/`에 복사 |
 
 공통 버전을 올릴 때:
 
@@ -143,9 +154,10 @@ git add foundation && git commit -m "Update game-foundation"
 
 | 게임 | 엔진 | 공통에서 가져다 쓰는 것 | 게임 저장소에 있는 것 |
 |---|---|---|---|
-| 사계 마장 | Unity WebGL | 방 서버 틀, 끌기·이름표 정리, UI 틀, 캡처 | 경마 규칙, 3D 말·기수, 카메라 연출, 그림·소리 |
-| 여섯 하인 | Unity WebGL, Godot | 실행 계약, 방 서버 틀, 아이템 획득, 화면 부품 | 달리기 규칙, 인물 능력, 그림, 이야기, 음악 |
-| 한수씩 체스 | Godot Web | 키트·세션, 테마, 글꼴 | 체스 규칙, 학습 과제, 기물 그림 |
+| 사계 마장 | Unity WebGL | 방 서버 틀, 끌기·이름표 정리, UI 틀, 캡처, 1등을 비추는 작은 창 | 경마 규칙, 3D 말·기수, 카메라 연출, 그림·소리 |
+| 여섯 하인 | Unity WebGL, Godot | 실행 계약, 방 서버 틀과 2인 방 클라이언트, 아이템 획득, 뒤쫓기, 선두 교체 세기, 화면 부품 | 달리기 규칙, 인물 능력, 그림, 이야기, 음악 |
+| 한수씩 체스 | Godot Web | 키트·세션, 테마, 글꼴, 웹 빌드 | 체스 규칙, 학습 과제, 기물 그림 |
+| 텍사스 홀덤 | Godot Web | 테마, 글꼴, 글자 맞추기, 카드·홀덤 규칙, 웹 빌드 | 가르치는 순서, 상대의 성격, 추천, 카드와 인물 그림 |
 
 ## 공통에 새로 넣을 때 기준
 

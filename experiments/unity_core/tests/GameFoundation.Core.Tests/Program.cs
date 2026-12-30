@@ -18,6 +18,8 @@ namespace GameFoundation.Core.Tests
             RunSnapshotAndIsolationChecks();
             RunSecondGenreConsumerCheck();
             RunViewChecks();
+            RunRoomClientChecks();
+            RunChaseChecks();
             RunSpringFoundationPatternChecks(fixturePath);
 
             Console.WriteLine($"UNITY CORE CHECKS: {_checks} FAILURES: {_failures}");
