@@ -10,11 +10,14 @@
 | `NamedRoomClient` | `packages/.../Runtime/Core/Network/NamedRoomClient.cs` | 클라이언트: 방 만들기·코드로 들어가기·상태 받기 (엔진·소켓 무관) | 모든 방 게임 |
 | `JsonRoomTransport` + `GameFoundationRooms.jslib` | `packages/.../Runtime/Unity/`, `Plugins/WebGL/` | Unity 웹소켓 전송 (WebGL은 같은 주소의 `/<이름>-rooms` 경로만 허용) | Unity 게임 |
 | `GameFoundation.Rooms` | `server/GameFoundation.Rooms/` | ASP.NET 웹소켓 방 허브: 방 코드, 연결, 상태 전송, 빈 방 정리 | 모든 방 게임 |
+| `GameFoundation.Rooms.Script` | `server/GameFoundation.Rooms.Script/` | JavaScript로 쓴 규칙을 서버에서 실행(Jint). 화면과 서버가 같은 규칙 파일을 쓴다 | JavaScript 규칙이 있는 게임 |
+| `RoomClient` | `web/rooms/room-client.mjs` | 브라우저용 클라이언트: 방 만들기·들어가기, 끊기면 다시 연결, 새로고침 뒤 같은 자리 | 웹 게임 |
 | `SnapshotTimeline` | `packages/.../Runtime/Core/View/SnapshotTimeline.cs` | 고르지 않게 도착하는 위치를 부드럽게 이어 그림 | 실시간 게임 |
 
 ## 메시지
 
 - 클라이언트 → 서버: `create{name}`, `join{code,name}`, `leave`, 그 밖의 게임 메시지(`IRoomGame.Command`로 전달)
+- `ping`은 살아 있다는 신호이고 답은 없다. `RoomHub.Options.SilentSeconds`를 정하면 그동안 아무것도 보내지 않은 연결을 끊는다. 전원이 꺼진 휴대폰은 끊긴다고 알리지 않기 때문이다. `web/rooms`는 스스로 보낸다. 신호를 보내지 않는 클라이언트를 쓰는 게임은 0(끊지 않음)으로 둔다.
 - 서버 → 클라이언트: `welcome{code,name}`, `error{message}`, `left`, `state{...}`(바뀔 때와 1초마다)
 
 ## 새 게임에 붙이는 방법
@@ -23,6 +26,14 @@
 2. 서버 실행 파일에서 `app.MapRooms("/<경로>", (code, now, seed) => new MyRoom(code, now, seed));`
 3. 클라이언트는 `NamedRoomClient`를 `JsonRoomTransport`(또는 다른 소켓)에 연결하고 `StateReceived`에서 화면을 그린다.
 4. WebGL이면 경로 이름을 `-rooms`로 끝낸다.
+
+## 규칙이 JavaScript일 때
+
+규칙 파일이 `createRoom(code, now, rng)`을 내보내면 됩니다. 돌려주는 방에는 `join`, `leave`, `command`, `tick`, `idle`, `state`가 있어야 합니다. 파일은 실행 파일에 넣고(EmbeddedResource) `ScriptRooms`에 넘깁니다. 텍사스 홀덤의 `server/HoldemRooms`가 예입니다.
+
+- 난수 `rng`는 서버가 예측할 수 없는 값으로 넣어 줍니다.
+- 한 사람의 연결은 여러 개일 수 있습니다. `join`과 `leave`는 연결마다 한 번씩 불립니다. 나갔다 다시 들어온 뒤에 옛 연결의 `leave`가 늦게 올 수 있습니다.
+- Jint는 BSD-2-Clause, 그 안의 Acornima는 BSD-3-Clause입니다.
 
 ## 실시간 게임일 때
 

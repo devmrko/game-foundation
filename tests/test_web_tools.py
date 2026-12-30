@@ -121,6 +121,12 @@ class WebToolsTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             godot_web.page_html("<html></html>", "myBridge")
 
+    def test_font_keeps_names_that_players_type(self):
+        self.assertEqual(len(godot_web.TYPED), 2350 + 51)
+        self.assertNotIn("뷁", godot_web.TYPED)
+        self.assertIn("늘", godot_web.shown_characters([], typed=True))
+        self.assertNotIn("늘", godot_web.shown_characters([]))
+
     def test_font_keeps_every_shown_character(self):
         (self.folder / "a.gd").write_text('var a := "킹"', encoding="utf-8")
         (self.folder / "note.md").write_text("뷁", encoding="utf-8")

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rooms whose rules are JavaScript modules shared with the web page. Separate, so other room servers do not carry Jint. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Jint" Version="4.19.0" />
+    <ProjectReference Include="..\GameFoundation.Rooms\GameFoundation.Rooms.csproj" />
+  </ItemGroup>
+</Project>

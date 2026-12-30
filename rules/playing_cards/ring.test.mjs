@@ -29,3 +29,14 @@ test('random hands of two to six seats: chips never change in number, winners ho
   for(const s of t.live()){let most=0;for(let k=0;k<n;k++)most+=Math.min(t.over.paid[k],t.over.paid[s]);assert.ok(t.over.won[s]<=most,'won more than it could');}
   if(t.over.why==='showdown'){assert.equal(t.board.length,5);for(const p of t.over.pots){const v=p.seats.map(s=>score([...t.hole[s],...t.board]));assert.deepEqual(p.winners,p.seats.filter((_,k)=>v[k]===Math.max(...v)));}}}
 });
+test('seats may leave at any moment: no chip is lost, the one who left wins nothing and the hand still ends',()=>{
+ let left=0;for(let seed=1;seed<=4000;seed++){const rng=random(seed),n=2+seed%4,chips=Array.from({length:n},()=>5+Math.floor(rng()*200)),total=chips.reduce((a,b)=>a+b),t=new Ring(rng,{chips,dealer:seed%n}),gone=new Set();
+  for(let i=0;!t.over;i++){assert.ok(i<400);assert.ok(t.needs(t.turn),'asked without a question');if(rng()<.15){const s=Math.floor(rng()*n);if(!t.folded[s]){t.leave(s);gone.add(s);left++;assert.equal(t.chips.reduce((a,b)=>a+b)+t.pot,total);continue;}}
+   const r=t.raiseRange(),d=rng();assert.equal(t.act(r&&d<.4?'raise':t.toCall()&&d>.85?'fold':'call',r?r[rng()<.3?1:0]:0),'');assert.equal(t.chips.reduce((a,b)=>a+b)+t.pot,total);}
+  assert.equal(t.chips.reduce((a,b)=>a+b),total);for(const s of gone)assert.equal(t.over.won[s],0);}
+ assert.ok(left>2000);
+});
+test('a raise taken back by leaving no longer counts: the others may raise as before it',()=>{
+ const t=new Ring(random(3),{chips:[100,100,100,100],dealer:0,small:1,big:2});const first=t.turn;assert.equal(t.act('call'),'');assert.equal(t.act('raise',6),'');assert.equal(t.act('raise',50),'');const loud=t.log.at(-1).seat;assert.notEqual(t.turn,loud);
+ t.leave(loud);assert.equal(t.high,6);assert.equal(t.chips[loud]+t.paid[loud],100);assert.deepEqual(t.raiseRange(),[10,100]);assert.equal(t.act('call'),'');assert.equal(t.turn,first);assert.equal(t.toCall(),4);assert.deepEqual(t.raiseRange(),[10,100]);
+});

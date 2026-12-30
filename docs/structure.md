@@ -64,6 +64,7 @@ game.dispatch("black", {"type": "place", "x": 7, "y": 7})
 - **위치:**
   - Godot: `addons/game_foundation/network/`
   - C#: `Runtime/Core/Network/IRoomGame.cs`(규칙 계약), `NamedRoomClient.cs`(이름을 쓰는 방의 클라이언트), `GuestRoomClient.cs`(이름 없는 2인 방, 재접속), `experiments/unity_core/server/`(.NET 서버)
+  - 웹: `web/rooms/room-client.mjs`(브라우저 클라이언트). 규칙을 JavaScript로 쓴 게임은 `GameFoundation.Rooms.Script`로 서버에서 그대로 실행합니다.
 - **쓰는 법:** 새 게임은 `IRoomGame`을 구현한 규칙 클래스 하나만 만들면 됩니다. 방 관리와 접속은 공통 서버가 맡습니다.
 - 자세히: [방 서버 안내](../experiments/unity_core/server/README.md)
 
@@ -157,7 +158,7 @@ git add foundation && git commit -m "Update game-foundation"
 | 사계 마장 | Unity WebGL | 방 서버 틀, 끌기·이름표 정리, UI 틀, 캡처, 1등을 비추는 작은 창 | 경마 규칙, 3D 말·기수, 카메라 연출, 그림·소리 |
 | 여섯 하인 | Unity WebGL, Godot | 실행 계약, 방 서버 틀과 2인 방 클라이언트, 아이템 획득, 뒤쫓기, 선두 교체 세기, 화면 부품 | 달리기 규칙, 인물 능력, 그림, 이야기, 음악 |
 | 한수씩 체스 | Godot Web | 키트·세션, 테마, 글꼴, 웹 빌드 | 체스 규칙, 학습 과제, 기물 그림 |
-| 텍사스 홀덤 | Godot Web | 테마, 글꼴, 글자 맞추기, 카드·홀덤 규칙, 웹 빌드 | 가르치는 순서, 상대의 성격, 추천, 카드와 인물 그림 |
+| 텍사스 홀덤 | Godot Web | 테마, 글꼴, 글자 맞추기, 카드·홀덤 규칙, 방 서버 틀과 웹 클라이언트, 웹 빌드 | 가르치는 순서, 상대의 성격, 추천, 카드와 인물 그림 |
 
 ## 공통에 새로 넣을 때 기준
 

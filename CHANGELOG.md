@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- .NET: `GameFoundation.Rooms.Script` runs room rules written in JavaScript on the room server; `RoomHub.Options.SilentSeconds` and the `ping` message drop lines of phones that lost power (off by default).
+- `web/rooms`: browser client for named rooms, with reconnection and the same seat after a reload.
+- `rules/playing_cards`: `Ring.leave`, for a player who goes away for good in the middle of a hand.
+- `scripts/godot_web.py`: `typed=True` keeps the common Korean syllables in the font, for games where players type names.
+
 ## 0.8.0-alpha.2 - 2026-12-30
 
 Parts that were first written inside single games, moved here with their checks:

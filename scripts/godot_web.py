@@ -27,6 +27,8 @@ from pathlib import Path
 FOUNDATION = Path(__file__).resolve().parents[1]
 # U+2060 between letters keeps a Korean word on one line, so the font has to keep it although it is not printable.
 JOINER = "\u2060"
+# The 2,350 syllables of the common Korean set (KS X 1001) and the single letters (ㅋㅋ), for names that players type.
+TYPED = "".join(bytes((high, low)).decode("euc_kr") for high in range(0xB0, 0xC9) for low in range(0xA1, 0xFF)) + "".join(map(chr, range(0x3131, 0x3164)))
 ALWAYS = {chr(code) for code in range(0x20, 0x17F)} | set(JOINER + "\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u00b7")
 
 
@@ -45,9 +47,9 @@ def load(name, path):
     return module
 
 
-def shown_characters(folders):
-    """Every character in the sources. Enough only while the player types nothing and no text comes from a server."""
-    text = set(ALWAYS)
+def shown_characters(folders, typed=False):
+    """Every character in the sources, and with typed the Korean syllables players may write, such as names in a friend room."""
+    text = set(ALWAYS) | (set(TYPED) if typed else set())
     for folder in folders:
         for path in folder.rglob("*"):
             if path.suffix in (".gd", ".mjs", ".json"):
@@ -55,11 +57,11 @@ def shown_characters(folders):
     return "".join(sorted(c for c in text if c.isprintable() or c == JOINER))
 
 
-def shrink_font(project, folders):
+def shrink_font(project, folders, typed=False):
     """The whole Korean font would be a third of the download."""
     font = project / "addons/game_foundation/fonts/NotoSansKR.ttf"
     characters, small = project / "font-characters.txt", project / "font-subset.ttf"
-    characters.write_text(shown_characters(folders), encoding="utf-8")
+    characters.write_text(shown_characters(folders, typed), encoding="utf-8")
     for python in filter(None, (sys.executable, shutil.which("python"), shutil.which("python3"))):
         if not subprocess.run([python, "-c", "import fontTools"], capture_output=True).returncode:
             break
@@ -107,10 +109,11 @@ def install_sdk(project, output):
     return {"version": version, "sha256": checksum, "commit": run(["git", "-C", FOUNDATION, "rev-parse", "HEAD"]).stdout.strip()}
 
 
-def build(root, name, title, output, background="#111e27", bridge=None, head="", modules=(), licenses=(), finish=None):
+def build(root, name, title, output, background="#111e27", bridge=None, head="", modules=(), licenses=(), finish=None, typed=False):
     """bridge: the window name bridge.mjs sets; the page loads it again when the download breaks off.
     head: extra tags before the engine, such as an import map. modules: folders of this repository whose *.mjs replace the
     game's own file of the same name. licenses: licence files to publish, or (file, public name).
+    typed: keep the common Korean syllables in the font, because players write names that others see.
     finish(project, web): anything else the game has to add, before the licence page and the hashes are written."""
     parser = argparse.ArgumentParser(description=f"Build {name} for the web")
     parser.add_argument("--output", type=Path, default=output)
@@ -137,7 +140,7 @@ def build(root, name, title, output, background="#111e27", bridge=None, head="",
     font = addon / "fonts/NotoSansKR.ttf"
     original = font.read_bytes()
     try:
-        shrink_font(project, (project / "games" / name, addon))
+        shrink_font(project, (project / "games" / name, addon), typed)
         run([engine, "--headless", "--editor", "--path", project, "--import", "--quit"])
         run([engine, "--headless", "--path", project, "--export-release", "Web", web / "index.html"])
     finally:

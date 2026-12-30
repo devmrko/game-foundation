@@ -5,7 +5,7 @@ export class Ring{
  constructor(rng,{chips,dealer=0,small=1,big=2,deck=null}){
   const n=chips.length;this.n=n;this.chips=[...chips];this.dealer=dealer;this.small=small;this.big=big;this.deck=deck?[...deck]:shuffled(rng);
   this.out=chips.map(c=>c<=0);this.folded=[...this.out];this.bets=Array(n).fill(0);this.paid=Array(n).fill(0);this.seen=Array(n).fill(-1);// the bet each seat last answered, -1 before it acts
-  this.board=[];this.street=0;this.pot=0;this.log=[];this.over=null;this.hands=Array(n).fill(null);this.lastRaise=big;this.high=big;
+  this.board=[];this.street=0;this.pot=0;this.log=[];this.over=null;this.hands=Array(n).fill(null);this.lastRaise=big;this.high=big;this.raises=[];// of this street: what each raised to, and the smallest raise before it
   if(this.out[dealer]||this.live().length<2)throw new Error('a hand needs a dealer and an opponent with chips');
   let next=0;this.hole=chips.map((_,s)=>this.out[s]?[]:[this.deck[next++],this.deck[next++]]);this.next=next;
   // With two players the dealer pays the small blind and acts first before the shared cards.
@@ -33,9 +33,15 @@ export class Ring{
   else if(action==='call'){this.put(seat,call);this.log.push({seat,street:this.street,action:call?'call':'check',amount:call,all:this.chips[seat]===0});}
   else if(action==='raise'){
    const range=this.raiseRange();if(!range)return '더 올릴 수 없습니다.';if(!Number.isInteger(to)||to<range[0]||to>range[1])return `올릴 수 있는 수는 ${range[0]}부터 ${range[1]}까지입니다.`;
-   const bet=this.high>0,amount=this.put(seat,to-this.bets[seat]);this.lastRaise=Math.max(this.lastRaise,to-this.high);this.high=to;this.log.push({seat,street:this.street,action:bet?'raise':'bet',amount,to,all:this.chips[seat]===0});
+   const bet=this.high>0,amount=this.put(seat,to-this.bets[seat]);this.raises.push({to,before:this.lastRaise});this.lastRaise=Math.max(this.lastRaise,to-this.high);this.high=to;this.log.push({seat,street:this.street,action:bet?'raise':'bet',amount,to,all:this.chips[seat]===0});
   }else return '알 수 없는 행동입니다.';
   this.seen[seat]=this.high;this.pass(seat);return '';
+ }
+ /** Someone goes away for good, also out of turn or all in: the hand is folded. What nobody has matched goes back first. */
+ leave(seat){
+  if(this.over||this.folded[seat])return;this.folded[seat]=true;const rest=this.live(),top=Math.max(...rest.map(s=>this.bets[s])),extra=this.bets[seat]-top;
+  if(extra>0){this.chips[seat]+=extra;this.bets[seat]-=extra;this.paid[seat]-=extra;this.pot-=extra;this.high=top;while(this.raises.at(-1)?.to>top)this.lastRaise=this.raises.pop().before;}
+  this.log.push({seat,street:this.street,action:'fold',amount:0});if(this.turn===seat||rest.length===1)this.pass(seat);else if(!this.needs(this.turn))this.pass(this.turn);
  }
  pass(seat){
   if(this.live().length===1){this.back();this.finish('fold');return;}
@@ -43,7 +49,7 @@ export class Ring{
   this.back();const open=()=>this.live().filter(s=>this.chips[s]>0).length>1;
   do{
    if(this.street===3){for(const s of this.live())this.hands[s]=best([...this.hole[s],...this.board]);this.finish('showdown');return;}
-   this.street++;this.bets.fill(0);this.seen.fill(-1);this.high=0;this.lastRaise=this.big;for(let i=this.street===1?3:1;i;i--)this.board.push(this.deck[this.next++]);
+   this.street++;this.bets.fill(0);this.seen.fill(-1);this.high=0;this.lastRaise=this.big;this.raises=[];for(let i=this.street===1?3:1;i;i--)this.board.push(this.deck[this.next++]);
   }while(!open());
   this.turn=this.after(this.dealer,s=>this.needs(s));
  }
@@ -52,7 +58,8 @@ export class Ring{
  /** Splits what everyone paid into the main pot and side pots: a seat can win from each other seat only as much as it paid itself. */
  pots(){
   const live=this.live(),levels=[...new Set(live.map(s=>this.paid[s]))].sort((a,b)=>a-b),out=[];let low=0;
-  for(const level of levels){const amount=this.paid.reduce((sum,p)=>sum+Math.max(0,Math.min(p,level)-low),0);if(amount)out.push({amount,seats:live.filter(s=>this.paid[s]>=level)});low=level;}
+  // Chips above the last level belong to seats that left after paying more than anyone still in.
+  for(const level of levels){const cap=level===levels.at(-1)?Infinity:level,amount=this.paid.reduce((sum,p)=>sum+Math.max(0,Math.min(p,cap)-low),0);if(amount)out.push({amount,seats:live.filter(s=>this.paid[s]>=level)});low=level;}
   return out;
  }
  finish(why){

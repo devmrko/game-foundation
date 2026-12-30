@@ -30,6 +30,9 @@ namespace GameFoundation.Rooms
             public double SendTimeoutSeconds = 10.0;
             /// <summary>Wrong codes and new rooms one connection may use before it is closed or refused.</summary>
             public int MaxFailedJoins = 10, MaxCreates = 10;
+            /// <summary>Close a line in a room that has sent nothing for this long; 0 never does. Only for clients that send
+            /// "ping" by themselves (web/rooms/room-client.mjs): a phone that lost power does not say goodbye.</summary>
+            public double SilentSeconds = 0;
             /// <summary>Resend the state this often even without changes, so clocks on screen stay right.</summary>
             public double HeartbeatSeconds = 1.0;
         }
@@ -44,7 +47,7 @@ namespace GameFoundation.Rooms
             public string Name;
             public int SentVersion = -1;
             public int FailedJoins, Creates;
-            public double SentAt;
+            public double SentAt, HeardAt;
             public readonly SemaphoreSlim Sending = new SemaphoreSlim(1, 1);
         }
 
@@ -70,7 +73,7 @@ namespace GameFoundation.Rooms
         /// <summary>Runs one accepted socket until it closes.</summary>
         public async Task Serve(WebSocket socket, CancellationToken token)
         {
-            var c = new Connection { Socket = socket };
+            var c = new Connection { Socket = socket, HeardAt = Now };
             lock (_gate) _connections.Add(c);
             var buffer = new byte[_options.MaxMessageBytes];
             try
@@ -86,6 +89,7 @@ namespace GameFoundation.Rooms
                         count += r.Count;
                     } while (!r.EndOfMessage && count < buffer.Length);
                     if (!r.EndOfMessage || r.MessageType != WebSocketMessageType.Text) return; // too big or binary: drop the connection
+                    lock (_gate) c.HeardAt = Now;
                     await Handle(c, Encoding.UTF8.GetString(buffer, 0, count));
                 }
             }
@@ -106,6 +110,7 @@ namespace GameFoundation.Rooms
             try { fields = Flatten(JsonDocument.Parse(text).RootElement); }
             catch (Exception e) when (e is JsonException || e is InvalidOperationException) { await Send(c, Error("요청 형식이 올바르지 않습니다.")); return; }
             var type = fields.TryGetValue("type", out var t) ? t as string ?? string.Empty : string.Empty;
+            if (type == "ping") return;
             Dictionary<string, object> reply = null;
             lock (_gate)
             {
@@ -160,9 +165,11 @@ namespace GameFoundation.Rooms
         /// <summary>Call a few times a second: moves every room on, removes idle rooms and sends changed states.</summary>
         public void Pump()
         {
+            var silent = new List<Connection>();
             lock (_gate)
             {
                 var now = Now;
+                if (_options.SilentSeconds > 0) silent = _connections.FindAll(c => c.Room != null && now - c.HeardAt > _options.SilentSeconds);
                 var gone = new List<string>();
                 foreach (var kv in _rooms)
                 {
@@ -179,6 +186,7 @@ namespace GameFoundation.Rooms
                 }
                 foreach (var code in gone) _rooms.Remove(code);
             }
+            foreach (var c in silent) c.Socket.Abort(); // Serve then takes the person out of the room
             Push();
         }
 
