@@ -1,5 +1,7 @@
 # 캐릭터 만들기 도구
 
+처음이면 [캐릭터 그림 만들기](../../docs/character-guide.md)를 먼저 봅니다. ComfyUI 설치부터 그림을 고르는 데까지 순서대로 적혀 있습니다.
+
 캐릭터 외형을 정의 파일 하나로 적고, 로컬 ComfyUI로 시안을 만들어 고른 뒤 게임에 넣습니다. Godot, Unity, Studio가 같은 정의를 씁니다. 계획과 단계는 [0042 설계](../../docs/design/0042-character-creation.md)에 있습니다.
 
 ## 순서

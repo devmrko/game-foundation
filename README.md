@@ -109,6 +109,7 @@ python3 scripts/package-addon.py  # 공통 SDK 패키지 생성
 ## 더 읽을 문서
 
 - [사용 설명서](docs/manual.md): 받기, 검사, 빌드, 올리기
+- [캐릭터 그림 만들기](docs/character-guide.md): ComfyUI 설치, 그림 뽑기, 고르기, 3D로 바꾸기
 - [코드를 쓰는 사람을 위한 안내](docs/developer-guide.md): 공통 코드 고치기, 이미 있는 부품, 코드 모양
 - [구성과 재사용 안내](docs/structure.md): 처음 보는 분용 지도
 - [게임 만들기 흐름](docs/game-process.md): 단계별로 공통이 해 주는 것, 게임이 직접 할 것, 공통에 더 필요한 것
