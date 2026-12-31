@@ -113,7 +113,7 @@ ComfyUI로 만들지 **않은** 것:
 
 | 모델·자료 | 기록된 조건 |
 |---|---|
-| Krea 2 Turbo | Krea 2 Community License. 직원 50명을 넘는 회사는 상업 라이선스 필요 |
+| Krea 2 Turbo | Krea 2 Community License. 상업 이용은 회사 전체의 최근 1년 매출이 100만 달러 미만일 때만 되고, 그 이상이면 따로 계약해야 함([이용 조건](https://www.krea.ai/krea-2-licensing), 2026-12-31 라이선스 원문 확인) |
 | ACE-Step 1.5 | MIT. 모델 설명에 상업적 이용이 가능하다고 적혀 있음 |
 | MediaPipe 얼굴 모델 | Apache 2.0 |
 | SkinTokens | MIT |
