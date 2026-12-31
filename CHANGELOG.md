@@ -10,7 +10,7 @@
 - `tools/web/install-rooms.sh` and `swap-routes.sh`: update a room server and the nginx routes, with the way back printed.
 - `experiments/unity_core/tests/Checks.cs`: the counting part of the C# check programs.
 - JavaScript and the crowded C# files are formatted with prettier and CSharpier; settings are in the repository root.
-- Guides: `docs/manual.md`, and the plan for player feedback (`docs/design/0044-player-feedback.md`, not built yet).
+- Guides: `docs/manual.md`, `docs/developer-guide.md`, and the plan for player feedback (`docs/design/0044-player-feedback.md`, not built yet).
 - .NET: `GameFoundation.Rooms.Script` runs room rules written in JavaScript on the room server; `RoomHub.Options.SilentSeconds` and the `ping` message drop lines of phones that lost power (off by default).
 - `web/rooms`: browser client for named rooms, with reconnection and the same seat after a reload.
 - `rules/playing_cards`: `Ring.leave`, for a player who goes away for good in the middle of a hand.

@@ -98,7 +98,7 @@ python3 scripts/package-addon.py  # 공통 SDK 패키지 생성
 
 깃허브에 올리면 위 Godot 검사와 Studio 검사(`verify`), 보안 검사(`security`)가 자동으로 돕니다. C# 공통 검사(`experiments/unity_core/tests`)와 Unity 빌드는 아직 자동 검사에 없어 직접 실행합니다. 기준은 [품질 계약](docs/design/quality-contract.md)과 [공통 제작·검증 기준](addons/game_foundation/QUALITY_GATES.md)에 있습니다.
 
-코드 정렬은 [사용 설명서 8번](docs/manual.md#8-코드-모양)을 따릅니다.
+코드 정렬은 [코드를 쓰는 사람을 위한 안내](docs/developer-guide.md#3-코드-모양)를 따릅니다.
 
 ## 라이선스
 
@@ -108,7 +108,8 @@ python3 scripts/package-addon.py  # 공통 SDK 패키지 생성
 
 ## 더 읽을 문서
 
-- [사용 설명서](docs/manual.md): 받기, 검사, 빌드, 올리기, 공통 코드 고치기
+- [사용 설명서](docs/manual.md): 받기, 검사, 빌드, 올리기
+- [코드를 쓰는 사람을 위한 안내](docs/developer-guide.md): 공통 코드 고치기, 이미 있는 부품, 코드 모양
 - [구성과 재사용 안내](docs/structure.md): 처음 보는 분용 지도
 - [게임 만들기 흐름](docs/game-process.md): 단계별로 공통이 해 주는 것, 게임이 직접 할 것, 공통에 더 필요한 것
 - [게임을 만든 기술과 도구](docs/tech-and-tools.md): 툴박스에서 가져와 적용한 것, ComfyUI로 그림·3D·음악을 만든 방법, 친구 방의 통신 방식
