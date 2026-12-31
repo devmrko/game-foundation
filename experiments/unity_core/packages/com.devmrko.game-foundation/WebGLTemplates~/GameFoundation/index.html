@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, viewport-fit=cover">
   <title>{{{ PRODUCT_NAME }}}</title>
+#if SEARCH_TEXT
+  <meta name="claude:search" content="{{{ SEARCH_TEXT }}}">
+#endif
   <style>
     html, body {
       margin: 0;
@@ -140,8 +143,10 @@
         companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+#if PIXEL_LIMIT
         // Phones report 2.6-3.5: drawing every one of those pixels costs up to three times as much and looks the same.
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, {{{ PIXEL_LIMIT }}}),
+#endif
         matchWebGLToCanvasSize: true
       };
 
@@ -149,7 +154,13 @@
         const pct = Math.min(100, Math.round(progress * 100));
         progressFill.style.width = pct + "%";
         statusText.textContent = "게임을 불러오는 중… " + pct + "%";
-      }).then(function () {
+      }).then(function (game) {
+#if HIDDEN_LISTENER
+        // A hidden tab stops drawing but not music, so the game is told here.
+        document.addEventListener("visibilitychange", function () {
+          game.SendMessage("{{{ HIDDEN_LISTENER }}}", "PageHidden", document.hidden ? 1 : 0);
+        });
+#endif
         overlay.classList.add("hidden");
         overlay.setAttribute("aria-hidden", "true");
         canvas.focus();

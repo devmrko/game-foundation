@@ -93,3 +93,17 @@ Unity 프로젝트에서 쓰려면 `Packages/manifest.json`에 한 줄을 넣습
 
 검증 순서는 작은 메뉴 샘플 → 원본 비율·선택 표시 확인 → 세로/가로 스크롤 → 실제 마우스·터치·키보드 → 한 판의 결과입니다. 빌드 성공을 입력·디자인 검증으로 기록하지 않습니다. 브라우저 실물 배율과 DPR, 200% 글자, 화면 회전도 따로 확인하세요. 개발용 빌드와 공개 배포 빌드를 구분합니다.
 
+## 웹 빌드
+
+`Editor/GameBuild.cs`가 두 Unity 게임의 웹 빌드를 맡습니다. 게임의 빌드 클래스에는 다른 점만 적습니다.
+
+```csharp
+GameBuild.Describe("나의 게임", "0.1.0", runInBackground: false);
+GameBuild.EnsureScene(() => EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single));
+GameBuild.IncludeShaders("Standard");          // 실행 중에 만드는 재질이 쓰는 셰이더
+GameBuild.Web(new WebPage { KeepInBrowser = true });
+```
+
+- 결과는 `Builds/WebGL`입니다. 빌드할 때마다 그 폴더를 비우고 새로 만듭니다.
+- 웹 페이지는 `WebGLTemplates~/GameFoundation`을 `Assets/WebGLTemplates/`로 복사해 씁니다. 복사본은 커밋하지 않고, 고칠 때는 공통 쪽을 고칩니다.
+- `WebPage`로 바꿀 수 있는 것: 받은 데이터를 브라우저에 남길지, 그리는 픽셀 상한, 탭이 가려진 것을 들을 게임 오브젝트, 검색용 설명.

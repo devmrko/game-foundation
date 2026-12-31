@@ -6,8 +6,11 @@
 |---|---|
 | `serve.mjs` | 빌드한 폴더를 이 PC에서 공개 서버처럼 엽니다. 친구 방 연결도 방 서버로 넘깁니다 |
 | `browser.mjs` | 화면 없는 Chrome을 켜 두고 몇 번씩 나눠 눌러 봅니다 |
+| `cdp.mjs` | 위 도구와 게임별 자동 시험이 함께 쓰는 브라우저 조종 코드. 새 시험은 이것을 불러 씁니다 |
 | `sheet.py` | 캡처 여러 장을 옆으로 붙여 한 장으로 만듭니다(Pillow 필요) |
 | `swap-folder.sh` | 공개 서버에서 게임 폴더를 한 번에 바꾸고 이전 것을 남깁니다 |
+| `install-rooms.sh` | 공개 서버에서 친구 방 서버를 설치하거나 바꾸고, 대답하는지 확인합니다 |
+| `swap-routes.sh` | 공개 서버에서 nginx 경로 파일을 바꿉니다. nginx가 거절하면 되돌립니다 |
 | `compare_site.py` | 공개 주소의 파일이 빌드한 것과 똑같은지 하나씩 비교합니다 |
 
 ## 열어 보기
@@ -44,7 +47,14 @@ python tools/web/compare_site.py build/web https://example.com/my-game/
 ```
 
 - 압축을 옆 폴더에 먼저 풀고, 꼭 있어야 하는 파일을 확인한 뒤 바꿉니다. 빠진 것이 있으면 지금 게임은 그대로입니다.
+- 친구 방 서버와 경로도 바꿀 때:
+
+```sh
+sudo sh install-rooms.sh my-rooms.gz my-rooms.service http://127.0.0.1:5193/my-rooms/health
+sudo sh swap-routes.sh new-routes.conf /etc/nginx/snippets/my-site.conf
+```
+
 - 되돌리기: 출력에 나온 `.old-<시각>` 폴더의 이름을 원래대로 바꿉니다.
-- 검사: `python -m unittest tests.test_web_tools`. `swap-folder.sh` 검사는 Windows에서 건너뜁니다. SELinux가 켜진 서버에서 이 파일 자체를 돌려 본 기록은 아직 없습니다. 같은 순서의 게임별 스크립트는 쓰고 있습니다.
+- 검사: `python -m unittest tests.test_web_tools`. `swap-folder.sh` 검사는 Windows에서 건너뛰고, `install-rooms.sh`와 `swap-routes.sh`는 서버 명령을 흉내 내어 검사합니다. SELinux가 켜진 서버에서 이 파일 자체를 돌려 본 기록은 아직 없습니다. 같은 순서의 게임별 스크립트는 쓰고 있습니다.
 
 서버 주소와 접속 키는 저장소에 적지 않습니다.

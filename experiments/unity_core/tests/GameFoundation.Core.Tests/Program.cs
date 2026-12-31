@@ -8,9 +8,6 @@ namespace GameFoundation.Core.Tests
 {
     internal static partial class Program
     {
-        private static int _checks;
-        private static int _failures;
-
         private static int Main(string[] args)
         {
             var fixturePath = ResolveFixturePath(args);
@@ -22,8 +19,7 @@ namespace GameFoundation.Core.Tests
             RunChaseChecks();
             RunSpringFoundationPatternChecks(fixturePath);
 
-            Console.WriteLine($"UNITY CORE CHECKS: {_checks} FAILURES: {_failures}");
-            return _failures == 0 ? 0 : 1;
+            return Report("UNITY CORE");
         }
 
         private static string ResolveFixturePath(string[] args)
@@ -42,20 +38,6 @@ namespace GameFoundation.Core.Tests
                 dir = dir.Parent;
             }
             throw new FileNotFoundException("Could not locate fixtures/item_pickup_contract.json");
-        }
-
-        private static void Check(bool condition, string label)
-        {
-            _checks += 1;
-            if (!condition)
-            {
-                _failures += 1;
-                Console.Error.WriteLine("FAIL: " + label);
-            }
-            else
-            {
-                Console.WriteLine("OK: " + label);
-            }
         }
 
         private static void RunFixtureSuite(string fixturePath)

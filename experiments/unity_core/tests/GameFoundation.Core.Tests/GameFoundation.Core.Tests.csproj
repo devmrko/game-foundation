@@ -6,6 +6,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Checks.cs" />
     <ProjectReference Include="..\..\src\GameFoundation.Core\GameFoundation.Core.csproj" />
   </ItemGroup>
 </Project>

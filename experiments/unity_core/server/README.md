@@ -23,7 +23,7 @@
 ## 새 게임에 붙이는 방법
 
 1. Core에 `IRoomGame` 구현을 만든다 (엔진 코드 없이, 시간은 `now` 인자로).
-2. 서버 실행 파일에서 `app.MapRooms("/<경로>", (code, now, seed) => new MyRoom(code, now, seed));`
+2. 서버 실행 파일은 한 줄이다: `RoomServer.Run(args, "/<경로>", <포트>, (code, now, seed) => new MyRoom(code, now, seed));` 다른 주소도 함께 여는 서버를 만들 때만 `app.MapRooms(...)`를 직접 쓴다.
 3. 클라이언트는 `NamedRoomClient`를 `JsonRoomTransport`(또는 다른 소켓)에 연결하고 `StateReceived`에서 화면을 그린다.
 4. WebGL이면 경로 이름을 `-rooms`로 끝낸다.
 
@@ -51,6 +51,8 @@ dotnet run --project <서버 프로젝트>
 # 리눅스 ARM64용 실행 파일 하나로 묶기
 dotnet publish <서버 프로젝트> -c Release -r linux-arm64 --self-contained true -p:PublishSingleFile=true --source https://api.nuget.org/v3/index.json
 ```
+
+공개 서버에 설치하고 바꾸는 것은 `tools/web/install-rooms.sh`가 한다. systemd 파일은 게임 저장소의 `deploy/`에 둔다.
 
 ## 확인 방법
 

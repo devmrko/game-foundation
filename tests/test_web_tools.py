@@ -1,5 +1,6 @@
 """The web helpers, run for real: serve a folder, compare it, swap it, and prepare an exported page."""
 
+import gzip
 import os
 from pathlib import Path
 import shutil
@@ -109,6 +110,65 @@ class WebToolsTest(unittest.TestCase):
         self.assertEqual((target / "index.html").read_text(), "two")
         self.assertEqual([(p / "index.html").read_text() for p in target.parent.glob("game.old-*")], ["one"])
         self.assertFalse((target.parent / "game.new").exists())
+
+    def commands(self, **answers):
+        """Stand-ins for the server's own commands: each writes its call down and ends with the given code."""
+        tools, calls = self.folder / "bin", self.folder / "calls.txt"
+        tools.mkdir(exist_ok=True)
+        for name in ("systemctl", "nginx", "curl", "restorecon", "sleep"):
+            text = f'#!/bin/sh\necho "{name} $*" >> "{calls.as_posix()}"\nexit {answers.get(name, 0)}\n'
+            (tools / name).write_bytes(text.encode())
+            (tools / name).chmod(0o755)
+        return {**os.environ, "PATH": str(tools) + os.pathsep + os.environ["PATH"], "ROOT": self.folder.as_posix(), "TRIES": "3"}, calls
+
+    def shell(self, script, *args, env):
+        # On Windows plain "sh" can be another system's; the one of Git is asked for by its full path.
+        return subprocess.run([shutil.which("sh"), (ROOT / "tools/web" / script).as_posix(), *map(str, args)], capture_output=True, text=True, encoding="utf-8", env=env)
+
+    @unittest.skipUnless(shutil.which("sh"), "needs a shell; on Windows run from Git Bash")
+    def test_room_server_is_installed_and_the_old_one_kept(self):
+        (self.folder / "etc/systemd/system").mkdir(parents=True)
+        packed, unit = self.folder / "my-rooms.gz", self.folder / "my-rooms.service"
+        unit.write_text("[Service]", encoding="utf-8")
+        home = self.folder / "opt/my-rooms"
+
+        def install(program, **answers):
+            packed.write_bytes(program)
+            env, calls = self.commands(**answers)
+            return self.shell("install-rooms.sh", packed.as_posix(), unit.as_posix(), "http://127.0.0.1:1/x/health", env=env), calls
+
+        first = install(gzip.compress(b"zero"), curl=7)[0]
+        self.assertEqual((first.returncode, "go back" in first.stdout), (1, False))  # nothing to go back to yet
+        (home / "my-rooms").unlink()
+        self.assertEqual(install(gzip.compress(b"one"))[0].returncode, 0)
+        result, calls = install(gzip.compress(b"two"))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual([(home / name).read_bytes() for name in ("my-rooms", "my-rooms.old")], [b"two", b"one"])
+        self.assertIn("systemctl restart my-rooms", calls.read_text())
+        self.assertTrue((self.folder / "etc/systemd/system/my-rooms.service").exists())
+        # A broken upload leaves the running program alone; a server that does not answer is reported.
+        self.assertNotEqual(install(b"not packed")[0].returncode, 0)
+        self.assertEqual((home / "my-rooms").read_bytes(), b"two")
+        silent = install(gzip.compress(b"three"), curl=7)[0]
+        self.assertEqual(silent.returncode, 1)
+        self.assertIn("journalctl -u my-rooms", silent.stdout)
+        self.assertIn("go back: sudo systemctl stop my-rooms;", silent.stdout)
+
+    @unittest.skipUnless(shutil.which("sh"), "needs a shell; on Windows run from Git Bash")
+    def test_refused_routes_are_put_back(self):
+        new, live = self.folder / "new.conf", self.folder / "live.conf"
+        live.write_text("old", encoding="utf-8")
+        new.write_text("good", encoding="utf-8")
+        env, calls = self.commands()
+        self.assertEqual(self.shell("swap-routes.sh", new.as_posix(), live.as_posix(), env=env).returncode, 0)
+        self.assertEqual(live.read_text(), "good")
+        self.assertIn("systemctl reload nginx", calls.read_text())
+        calls.unlink()
+        new.write_text("bad", encoding="utf-8")
+        env, calls = self.commands(nginx=1)
+        self.assertEqual(self.shell("swap-routes.sh", new.as_posix(), live.as_posix(), env=env).returncode, 1)
+        self.assertEqual(live.read_text(), "good")
+        self.assertNotIn("reload", calls.read_text())
 
     def test_exported_page_gets_the_rules_before_the_engine(self):
         page = '<html lang="en"><meta name="viewport" content="width=device-width, user-scalable=no"><script src="index.js"></script></html>'

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- .NET: `RoomServer.Run` is the whole program of a game's room server.
+- Godot: `GFWebPage` and `GFWebKit` for Web games whose rules are JavaScript. `GFWebPage.leave()` goes back to the page where a game is picked.
+- Unity: `GameBuild` (editor) builds the web version. The web page is one shared template that every build copies into the game; `WebPage` says what a game changes on it.
+- `web/browser/saved.mjs`: small saves in the browser that never stop a game.
+- `tools/web/cdp.mjs`: the browser driver that `browser.mjs`, `cdp-play.mjs`, `cdp-capture.mjs` and the games' own tests share.
+- `tools/web/install-rooms.sh` and `swap-routes.sh`: update a room server and the nginx routes, with the way back printed.
+- `experiments/unity_core/tests/Checks.cs`: the counting part of the C# check programs.
+- JavaScript and the crowded C# files are formatted with prettier and CSharpier; settings are in the repository root.
+- Guides: `docs/manual.md`, and the plan for player feedback (`docs/design/0044-player-feedback.md`, not built yet).
 - .NET: `GameFoundation.Rooms.Script` runs room rules written in JavaScript on the room server; `RoomHub.Options.SilentSeconds` and the `ping` message drop lines of phones that lost power (off by default).
 - `web/rooms`: browser client for named rooms, with reconnection and the same seat after a reload.
 - `rules/playing_cards`: `Ring.leave`, for a player who goes away for good in the middle of a hand.
