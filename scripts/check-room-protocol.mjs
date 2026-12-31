@@ -20,20 +20,37 @@ function client() {
       if (socket.readyState === WebSocket.OPEN) return;
       await new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('WebSocket connection timeout')), 6000);
-        socket.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
-        socket.addEventListener('error', () => { clearTimeout(timer); reject(new Error('WebSocket connection failed')); }, { once: true });
+        socket.addEventListener(
+          'open',
+          () => {
+            clearTimeout(timer);
+            resolve();
+          },
+          { once: true },
+        );
+        socket.addEventListener(
+          'error',
+          () => {
+            clearTimeout(timer);
+            reject(new Error('WebSocket connection failed'));
+          },
+          { once: true },
+        );
       });
     },
   };
 }
-const a = client(), b = client(), c = client();
+const a = client(),
+  b = client(),
+  c = client();
 try {
   await Promise.all([a.open(), b.open(), c.open()]);
   a.send({ type: 'create' });
   const host = await a.wait(value => value.type === 'welcome');
   b.send({ type: 'join', code: host.code });
   assert.equal((await b.wait(value => value.type === 'welcome')).seat, 'white');
-  a.send({ type: 'ready' }); b.send({ type: 'ready' });
+  a.send({ type: 'ready' });
+  b.send({ type: 'ready' });
   await a.wait(value => value.type === 'state' && value.phase === 'playing');
   b.send({ type: 'leave' });
   await b.wait(value => value.type === 'left');
@@ -42,7 +59,12 @@ try {
   b.socket.close();
   c.send({ type: 'join', code: host.code });
   assert.equal((await c.wait(value => value.type === 'welcome')).seat, 'white');
-  a.send({ type: 'leave' }); c.send({ type: 'leave' });
+  a.send({ type: 'leave' });
+  c.send({ type: 'leave' });
   await Promise.all([a.wait(value => value.type === 'left'), c.wait(value => value.type === 'left')]);
   console.log('Real WebSocket: ready → play → leave acknowledgement → seat release → same-room rejoin passed.');
-} finally { a.socket.close(); b.socket.close(); c.socket.close(); }
+} finally {
+  a.socket.close();
+  b.socket.close();
+  c.socket.close();
+}

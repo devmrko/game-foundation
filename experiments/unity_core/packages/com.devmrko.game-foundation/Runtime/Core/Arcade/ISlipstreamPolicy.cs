@@ -30,7 +30,8 @@ namespace GameFoundation.Core
             double aheadX,
             double aheadY,
             double dt,
-            out bool justTriggered);
+            out bool justTriggered
+        );
     }
 
     public sealed class DefaultSlipstreamPolicy : ISlipstreamPolicy
@@ -52,10 +53,12 @@ namespace GameFoundation.Core
             double aheadX,
             double aheadY,
             double dt,
-            out bool justTriggered)
+            out bool justTriggered
+        )
         {
             justTriggered = false;
-            if (state == null || dt <= 0.0) return 1.0;
+            if (state == null || dt <= 0.0)
+                return 1.0;
 
             if (state.ActiveRemaining > 0.0)
             {

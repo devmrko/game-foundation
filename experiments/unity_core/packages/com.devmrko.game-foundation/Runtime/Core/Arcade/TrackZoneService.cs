@@ -6,7 +6,7 @@ namespace GameFoundation.Core
     public enum TrackZoneKind
     {
         BoostPad = 0,
-        SlowZone = 1
+        SlowZone = 1,
     }
 
     public sealed class TrackZoneDef
@@ -42,14 +42,17 @@ namespace GameFoundation.Core
 
         public void Advance(double dt)
         {
-            if (dt <= 0.0 || _cooldowns.Count == 0) return;
+            if (dt <= 0.0 || _cooldowns.Count == 0)
+                return;
             var keys = new List<string>(_cooldowns.Keys);
             for (var i = 0; i < keys.Count; i++)
             {
                 var k = keys[i];
                 var next = _cooldowns[k] - dt;
-                if (next <= 0.0) _cooldowns.Remove(k);
-                else _cooldowns[k] = next;
+                if (next <= 0.0)
+                    _cooldowns.Remove(k);
+                else
+                    _cooldowns[k] = next;
             }
         }
 
@@ -60,20 +63,33 @@ namespace GameFoundation.Core
             double newX,
             double newY,
             double hitRadius,
-            bool ignoreSlowZones)
+            bool ignoreSlowZones
+        )
         {
             var triggered = new List<TrackZoneDef>();
             for (var i = 0; i < _zones.Count; i++)
             {
                 var zone = _zones[i];
-                if (ignoreSlowZones && zone.Kind == TrackZoneKind.SlowZone) continue;
+                if (ignoreSlowZones && zone.Kind == TrackZoneKind.SlowZone)
+                    continue;
 
                 var key = zone.Id + "|" + racerId;
-                if (_cooldowns.ContainsKey(key)) continue;
+                if (_cooldowns.ContainsKey(key))
+                    continue;
 
                 var frac = RaceCollision2D.SweptCircleRectFraction(
-                    oldX, oldY, newX, newY, hitRadius, zone.X, zone.Y, zone.HalfW, zone.HalfH);
-                if (frac < 0.0) continue;
+                    oldX,
+                    oldY,
+                    newX,
+                    newY,
+                    hitRadius,
+                    zone.X,
+                    zone.Y,
+                    zone.HalfW,
+                    zone.HalfH
+                );
+                if (frac < 0.0)
+                    continue;
 
                 _cooldowns[key] = Math.Max(0.1, zone.CooldownPerRacer);
                 triggered.Add(zone);

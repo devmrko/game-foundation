@@ -14,7 +14,7 @@ namespace GameFoundation.Unity
         Story = 6,
         Settings = 7,
         Friends = 8,
-        Lobby = 9
+        Lobby = 9,
     }
 
     /// <summary>
@@ -31,18 +31,27 @@ namespace GameFoundation.Unity
         public string SelectedCharacter { get; private set; }
         public bool Muted { get; private set; }
         public bool ReplaceSlotMode { get; private set; }
+
         /// <summary>Practice rival: 0 = easy, 1 = normal, 2 = hard.</summary>
         public int RivalLevel { get; private set; }
         public string RivalLabel => RivalLevel == 0 ? "쉬움" : (RivalLevel == 1 ? "보통" : "어려움");
+
         /// <summary>The rival to play against; empty means a different one every race.</summary>
         public string RivalKind { get; private set; } = string.Empty;
+
         public void CycleRivalKind(string[] kinds)
         {
             int next = System.Array.IndexOf(kinds, RivalKind) + 1;
             RivalKind = next < kinds.Length ? kinds[next] : string.Empty;
             Save();
         }
-        public void CycleRivalLevel() { RivalLevel = (RivalLevel + 1) % 3; Save(); }
+
+        public void CycleRivalLevel()
+        {
+            RivalLevel = (RivalLevel + 1) % 3;
+            Save();
+        }
+
         /// <summary>0 = Auto (mobile/touch), 1 = Always On, 2 = Always Off</summary>
         public int TouchMode { get; private set; }
         public float BestWinSeconds { get; private set; }
@@ -53,14 +62,51 @@ namespace GameFoundation.Unity
         private bool _hasFocus = true;
         public bool MusicEnabled { get; private set; } = true;
         public float MusicVolume { get; private set; } = 0.3f;
-        public void ToggleMusic() { MarkUserInteracted(); MusicEnabled = !MusicEnabled; Save(); }
-        public void CycleMusicVolume() { MarkUserInteracted(); MusicVolume = MusicVolume < 0.29f ? 0.3f : MusicVolume < 0.49f ? 0.5f : MusicVolume < 0.74f ? 0.75f : MusicVolume < 0.99f ? 1f : 0.15f; Save(); }
+
+        public void ToggleMusic()
+        {
+            MarkUserInteracted();
+            MusicEnabled = !MusicEnabled;
+            Save();
+        }
+
+        public void CycleMusicVolume()
+        {
+            MarkUserInteracted();
+            MusicVolume =
+                MusicVolume < 0.29f ? 0.3f
+                : MusicVolume < 0.49f ? 0.5f
+                : MusicVolume < 0.74f ? 0.75f
+                : MusicVolume < 0.99f ? 1f
+                : 0.15f;
+            Save();
+        }
+
         public float TextScale { get; private set; } = 1f;
         public bool ReducedMotion { get; private set; }
         public bool ShowHints { get; private set; } = true;
-        public void CycleTextScale() { TextScale = TextScale < 1.24f ? 1.25f : TextScale < 1.49f ? 1.5f : TextScale < 1.99f ? 2f : 1f; Save(); }
-        public void ToggleReducedMotion() { ReducedMotion = !ReducedMotion; Save(); }
-        public void ToggleHints() { ShowHints = !ShowHints; Save(); }
+
+        public void CycleTextScale()
+        {
+            TextScale =
+                TextScale < 1.24f ? 1.25f
+                : TextScale < 1.49f ? 1.5f
+                : TextScale < 1.99f ? 2f
+                : 1f;
+            Save();
+        }
+
+        public void ToggleReducedMotion()
+        {
+            ReducedMotion = !ReducedMotion;
+            Save();
+        }
+
+        public void ToggleHints()
+        {
+            ShowHints = !ShowHints;
+            Save();
+        }
 
         public WebGameLifecycle2D(string storagePrefix = "gf_game_")
         {
@@ -75,8 +121,10 @@ namespace GameFoundation.Unity
         {
             get
             {
-                if (TouchMode == 1) return true;
-                if (TouchMode == 2) return false;
+                if (TouchMode == 1)
+                    return true;
+                if (TouchMode == 2)
+                    return false;
                 return Application.isMobilePlatform || Input.touchSupported;
             }
         }
@@ -85,21 +133,28 @@ namespace GameFoundation.Unity
 
         public void MarkUserInteracted()
         {
-            if (AudioUnlocked) return;
+            if (AudioUnlocked)
+                return;
             AudioUnlocked = true;
             AudioListener.pause = !AudioUnlocked || !_hasFocus;
         }
 
         public void NavigateTo(WebGameScreen next)
         {
-            if (next == CurrentScreen) return;
+            if (next == CurrentScreen)
+                return;
             PreviousScreen = CurrentScreen;
             CurrentScreen = next;
         }
 
         public void NavigateBack()
         {
-            if (CurrentScreen == WebGameScreen.Settings || CurrentScreen == WebGameScreen.Help || CurrentScreen == WebGameScreen.Story || CurrentScreen == WebGameScreen.CharacterSelect)
+            if (
+                CurrentScreen == WebGameScreen.Settings
+                || CurrentScreen == WebGameScreen.Help
+                || CurrentScreen == WebGameScreen.Story
+                || CurrentScreen == WebGameScreen.CharacterSelect
+            )
             {
                 CurrentScreen = PreviousScreen == WebGameScreen.Paused ? WebGameScreen.Paused : WebGameScreen.Title;
             }
@@ -129,7 +184,8 @@ namespace GameFoundation.Unity
 
         public void SetSelectedCharacter(string kind)
         {
-            if (string.IsNullOrEmpty(kind)) return;
+            if (string.IsNullOrEmpty(kind))
+                return;
             SelectedCharacter = kind;
             Save();
         }

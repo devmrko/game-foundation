@@ -11,25 +11,34 @@ namespace GameFoundation.Core
         /// <summary>Gaps below this do not count, so two running side by side are not a row of passes.</summary>
         public double Stride { get; }
         public int Changes { get; private set; }
+
         /// <summary>Changes reported as late, for example in the last third of the course.</summary>
         public int LateChanges { get; private set; }
         public double WidestGap { get; private set; }
+
         /// <summary>1 when this side leads, -1 when the other does, 0 before anyone is clearly ahead.</summary>
         public int Leader { get; private set; }
 
-        public LeadTracker(double stride) { Stride = stride; }
+        public LeadTracker(double stride)
+        {
+            Stride = stride;
+        }
 
         /// <summary>ahead: how far this side is in front, negative when behind. True when the lead just changed hands.</summary>
         public bool Track(double ahead, bool late = false)
         {
             var gap = Math.Abs(ahead);
-            if (gap > WidestGap) WidestGap = gap;
-            if (gap < Stride || Math.Sign(ahead) == Leader) return false;
+            if (gap > WidestGap)
+                WidestGap = gap;
+            if (gap < Stride || Math.Sign(ahead) == Leader)
+                return false;
             var first = Leader == 0;
             Leader = Math.Sign(ahead);
-            if (first) return false;
+            if (first)
+                return false;
             Changes++;
-            if (late) LateChanges++;
+            if (late)
+                LateChanges++;
             return true;
         }
     }

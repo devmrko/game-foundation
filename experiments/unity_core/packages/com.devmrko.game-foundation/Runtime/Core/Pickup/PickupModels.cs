@@ -45,7 +45,7 @@ namespace GameFoundation.Core
                 BoxOpenSeconds = BoxOpenSeconds,
                 BoxRespawnSeconds = BoxRespawnSeconds,
                 TieEpsilon = TieEpsilon,
-                ItemPolarities = new Dictionary<string, string>(ItemPolarities ?? new Dictionary<string, string>())
+                ItemPolarities = new Dictionary<string, string>(ItemPolarities ?? new Dictionary<string, string>()),
             };
         }
 
@@ -75,7 +75,7 @@ namespace GameFoundation.Core
                 PendingItem = PendingItem,
                 OpeningRemaining = OpeningRemaining,
                 CanSensePickups = CanSensePickups,
-                SenseRange = SenseRange
+                SenseRange = SenseRange,
             };
         }
     }
@@ -96,7 +96,7 @@ namespace GameFoundation.Core
                 X = X,
                 Loot = Loot,
                 ReadyIn = ReadyIn,
-                RespawnQueue = new List<string>(RespawnQueue ?? new List<string>())
+                RespawnQueue = new List<string>(RespawnQueue ?? new List<string>()),
             };
         }
     }
