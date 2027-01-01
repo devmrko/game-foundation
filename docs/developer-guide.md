@@ -32,6 +32,7 @@
 | 친구 방의 규칙을 서버에 연결하기 | C# `IRoomGame`, JavaScript `createRoom`([방 서버 안내](../experiments/unity_core/server/README.md)) |
 | 방 서버 실행 파일 | `RoomServer.Run(args, "/my-rooms", 5193, …)` 한 줄. 차례로 방 주소, 포트, 방을 만드는 함수입니다 |
 | 브라우저에서 방에 들어가기 | `web/rooms/room-client.mjs` |
+| 카드 게임의 친구 방: 사람, 끊김, 시간, 초대 | `web/rooms/`의 `table-room.mjs`(서버), `room-view.mjs`·`room-page.mjs`(화면). 게임은 카드와 베팅만 더합니다 |
 | 게임에서 나가 게임 고르는 화면으로 가기 | Godot `GFWebPage.leave()`, Unity `WebGameNavigation.OpenSitePath` |
 | 브라우저에 진행 저장 | `web/browser/saved.mjs` |
 | 화면은 Godot, 규칙은 JavaScript로 만들기 | `GFWebKit`, `GFWebPage`([안내](../addons/game_foundation/web/README.md)) |

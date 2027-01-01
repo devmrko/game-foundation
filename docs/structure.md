@@ -70,7 +70,7 @@ game.dispatch("black", {"type": "place", "x": 7, "y": 7})
 - **위치:**
   - Godot: `addons/game_foundation/network/`
   - C#: `Runtime/Core/Network/IRoomGame.cs`(규칙 계약), `NamedRoomClient.cs`(이름을 쓰는 방의 클라이언트), `GuestRoomClient.cs`(이름 없는 2인 방, 재접속), `experiments/unity_core/server/`(.NET 서버)
-  - 웹: `web/rooms/room-client.mjs`(브라우저 클라이언트). 규칙을 JavaScript로 쓴 게임은 `GameFoundation.Rooms.Script`로 서버에서 그대로 실행합니다.
+  - 웹: `web/rooms/room-client.mjs`(브라우저 클라이언트), `table-room.mjs`·`room-view.mjs`·`room-page.mjs`(카드 게임의 친구 방에서 게임마다 같은 부분). 규칙을 JavaScript로 쓴 게임은 `GameFoundation.Rooms.Script`로 서버에서 그대로 실행합니다.
 - **쓰는 법:** 새 게임은 `IRoomGame`을 구현한 규칙 클래스 하나만 만들면 됩니다. 방 관리와 접속은 공통 서버가 맡습니다.
 - 자세히: [방 서버 안내](../experiments/unity_core/server/README.md)
 

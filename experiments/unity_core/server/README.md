@@ -12,6 +12,7 @@
 | `GameFoundation.Rooms` | `server/GameFoundation.Rooms/` | ASP.NET 웹소켓 방 허브: 방 코드, 연결, 상태 전송, 빈 방 정리 | 모든 방 게임 |
 | `GameFoundation.Rooms.Script` | `server/GameFoundation.Rooms.Script/` | JavaScript로 쓴 규칙을 서버에서 실행(Jint). 화면과 서버가 같은 규칙 파일을 쓴다 | JavaScript 규칙이 있는 게임 |
 | `RoomClient` | `web/rooms/room-client.mjs` | 브라우저용 클라이언트: 방 만들기·들어가기, 끊기면 다시 연결, 새로고침 뒤 같은 자리 | 웹 게임 |
+| `TableRoom`, `RoomView`, `RoomPage` | `web/rooms/` | 카드 게임의 친구 방: 사람·끊김·시간·나가기(서버), 기다리는 화면과 초대(화면). 게임은 카드와 베팅만 더한다 | 차례대로 하는 웹 게임 |
 | `SnapshotTimeline` | `packages/.../Runtime/Core/View/SnapshotTimeline.cs` | 고르지 않게 도착하는 위치를 부드럽게 이어 그림 | 실시간 게임 |
 
 ## 메시지

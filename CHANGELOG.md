@@ -12,7 +12,7 @@
 - JavaScript and the crowded C# files are formatted with prettier and CSharpier; settings are in the repository root.
 - Guides: `docs/manual.md`, `docs/developer-guide.md`, `docs/character-guide.md`, and the plan for player feedback (`docs/design/0044-player-feedback.md`, not built yet).
 - .NET: `GameFoundation.Rooms.Script` runs room rules written in JavaScript on the room server; `RoomHub.Options.SilentSeconds` and the `ping` message drop lines of phones that lost power (off by default).
-- `web/rooms`: browser client for named rooms, with reconnection and the same seat after a reload.
+- `web/rooms`: browser client for named rooms, with reconnection and the same seat after a reload. `table-room.mjs`, `room-view.mjs` and `room-page.mjs`: friend rooms for card tables (people, dropped lines, turns with a clock, invitation), so that a game adds only its own rules.
 - `rules/playing_cards`: `Ring.leave`, for a player who goes away for good in the middle of a hand.
 - `scripts/godot_web.py`: `typed=True` keeps the common Korean syllables in the font, for games where players type names.
 
